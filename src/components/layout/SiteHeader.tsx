@@ -6,9 +6,9 @@ import StickyHeaderOffset from '@/components/layout/StickyHeaderOffset';
 import { ROUTES } from '@/lib/routes';
 
 const NAV_ITEMS = [
-    { label: '스포츠 종목', href: ROUTES.home },
+    { label: '홈', href: ROUTES.home },
     { label: '공동구매', href: ROUTES.groupPurchases },
-    { label: 'MOQ 특가', href: ROUTES.search },
+    { label: '전체 상품', href: ROUTES.search },
 ];
 
 export default function SiteHeader() {
