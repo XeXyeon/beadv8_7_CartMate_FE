@@ -29,6 +29,8 @@ import WithdrawHistory from './WithdrawHistory';
 // 송금이 실패하거나 대기 중에 취소하면 잔액으로 돌아온다 (아래 출금 내역에서 상태 확인).
 // 두 번 나가지 않게 하는 장치:
 // - 같은 금액의 재시도(응답 유실 · 연타)는 같은 멱등성 키를 보내 BE가 처음 건을 돌려준다. 금액을 바꾸면 새 키를 만든다.
+//   키는 보내기 전에 금액별로 sessionStorage에도 둬서, 응답 전에 새로고침하거나 다른 금액을 신청한 뒤에도
+//   같은 금액으로 다시 신청하면 같은 키를 쓴다. 성공 · 확정 실패 때만 그 금액의 키를 지운다.
 // - 화면: 신청 중에는 버튼을 막고, 진행 중 플래그(ref)로 같은 렌더 안의 연속 클릭도 막는다.
 export default function WithdrawForm() {
     const queryClient = useQueryClient();
@@ -60,10 +62,12 @@ export default function WithdrawForm() {
         setSubmitting(true);
         setError(null);
         try {
-            if (keyRef.current?.amount !== amount) keyRef.current = { amount, key: crypto.randomUUID() };
+            if (keyRef.current?.amount !== amount) keyRef.current = { amount, key: loadPendingKey(amount) ?? crypto.randomUUID() };
+            savePendingKey(amount, keyRef.current.key);
             const res = await walletWithdrawOrder({ amount, idempotencyKey: keyRef.current.key });
             // 이 출금 건은 끝났으므로 다음 출금은 새 키로 신청한다
             keyRef.current = null;
+            savePendingKey(amount, null);
             setRequested(res.data ?? { amount });
             setAmount(null);
             refreshWallet();
@@ -76,6 +80,7 @@ export default function WithdrawForm() {
                 refreshWallet();
             } else {
                 keyRef.current = null;
+                savePendingKey(amount, null);
                 setError(withdrawErrorMessage(e, '출금을 신청하지 못했습니다. 잠시 후 다시 시도해주세요.'));
                 // 잔액이 모자라다는 답이면 화면의 잔액이 낡았을 수 있다
                 void wallet.refetch();
@@ -189,6 +194,34 @@ export function validateWithdrawAmount(amount: number | null, balance: number | 
     return null;
 }
 
+const PENDING_KEY = 'cartmate:withdraw-pending-keys';
+
+// 결과가 확정되지 않은 신청의 멱등성 키(금액 → 키). 저장소를 못 쓰면 화면 메모리의 키만 쓴다.
+function readPendingKeys(): Record<string, string> {
+    try {
+        const saved: unknown = JSON.parse(sessionStorage.getItem(PENDING_KEY) ?? '{}');
+        return saved && typeof saved === 'object' ? (saved as Record<string, string>) : {};
+    } catch {
+        return {};
+    }
+}
+
+function loadPendingKey(amount: number): string | null {
+    const key = readPendingKeys()[amount];
+    return typeof key === 'string' ? key : null;
+}
+
+function savePendingKey(amount: number, key: string | null) {
+    try {
+        const keys = readPendingKeys();
+        if (key) keys[amount] = key;
+        else delete keys[amount];
+        sessionStorage.setItem(PENDING_KEY, JSON.stringify(keys));
+    } catch {
+        // 저장소가 막혀도 출금 흐름은 그대로 진행한다
+    }
+}
+
 // 응답을 받지 못했거나 서버 오류라 신청 여부를 모르는 경우
 function isUnknownResult(error: unknown): boolean {
     if (!(error instanceof ApiError)) return true;
@@ -197,6 +230,7 @@ function isUnknownResult(error: unknown): boolean {
 
 function withdrawErrorMessage(error: unknown, fallback: string): string {
     if (error instanceof ApiError) {
+        if (error.status === 401) return '로그인이 만료되었습니다. 다시 로그인한 뒤 신청해주세요. 출금은 처리되지 않았습니다.';
         const code = error.resultCode ?? '';
         if (code.endsWith('WALLET_INSUFFICIENT_BALANCE')) return '사용 가능 금액이 모자라 출금할 수 없습니다. 금액을 다시 확인해주세요.';
         if (code.endsWith('WALLET_INVALID_AMOUNT')) return '출금 금액이 올바르지 않습니다.';
