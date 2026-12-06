@@ -8,8 +8,9 @@
 #   판매글 등록 API(/api/sales-posts)는 product 서비스에 있고 판매자 로그인이 필요하다. 주소는 API_URL > PRODUCT_SERVICE_URL > 기본값.
 #   로그인(/api/auth/login)은 member 서비스. 주소는 MEMBER_URL > MEMBER_SERVICE_URL > 기본값.
 #   DB와 두 서비스 주소는 로컬(localhost · 127.0.0.1 · ::1)만 허용한다. 신뢰 기기 행을 직접 심으므로 다른 DB에는 절대 쓰지 않는다.
-#   회원 · 지갑 · 배송지 · 상품 행은 DB_NAME 한 DB에 직접 넣으므로, BE 서비스들이 같은 DB(사용자 로컬 기본: cartmate)를
-#   쓸 때만 맞다. 서비스별 DB(cartmate_<서비스>)로 띄웠다면 이 스크립트는 아직 맞지 않는다(FE 이슈 BASE-4#1).
+#   행은 서비스 DB에 직접 넣는다: 회원 · 배송지 · 판매자 · 신뢰 기기는 MEMBER_DB, 지갑은 PAYMENT_DB, 판매글 · 상품은 PRODUCT_DB.
+#   셋 다 기본값은 DB_NAME(기본 cartmate) — 서비스들이 같은 DB를 쓰는 로컬 구성. 서비스별 DB로 띄웠다면
+#   MEMBER_DB=cartmate_member PAYMENT_DB=cartmate_payment PRODUCT_DB=cartmate_product npm run seed:local
 # 계정 비밀번호는 모두 test1234 (로컬 전용 테스트 값)
 #   test@naver.com        ADMIN
 #   buyer@example.test    BUYER
@@ -22,6 +23,9 @@ DB_HOST="${DB_HOST:-127.0.0.1}"
 DB_NAME="${DB_NAME:-cartmate}"
 DB_USER="${DB_USER:-cartmate}"
 DB_PASSWORD="${DB_PASSWORD:-cartmate}"
+MEMBER_DB="${MEMBER_DB:-$DB_NAME}"
+PAYMENT_DB="${PAYMENT_DB:-$DB_NAME}"
+PRODUCT_DB="${PRODUCT_DB:-$DB_NAME}"
 
 # test1234 의 bcrypt 해시 (BE BCryptPasswordEncoder 로 검증 가능한 형식)
 PASSWORD_HASH='$2y$10$.GdXZqlMdvdHMkGnpmi90OXD/2k5zyh3A07HHYkG0mhdir5ek2ebS'
@@ -42,20 +46,23 @@ for target in "DB_HOST=$DB_HOST" "API_URL=$(url_host "$API_URL")" "MEMBER_URL=$(
 done
 
 # ~/.my.cnf나 MYSQL_HOST가 다른 호스트를 가리켜도 따라가지 않게 호스트와 TCP를 명시한다.
+# 사용: sql <DB> <SQL>
 sql() {
-    MYSQL_PWD="$DB_PASSWORD" mysql --default-character-set=utf8mb4 -h "$DB_HOST" --protocol=TCP -u"$DB_USER" "$DB_NAME" -N -e "$1"
+    MYSQL_PWD="$DB_PASSWORD" mysql --default-character-set=utf8mb4 -h "$DB_HOST" --protocol=TCP -u"$DB_USER" "$1" -N -e "$2"
 }
 
 # 회원가입 API는 휴대폰 인증(BE 로그에만 찍히는 인증번호)이 필요하고 비밀번호 규칙상 test1234 를 쓸 수 없어서,
 # 회원과 지갑(회원가입 시 BE가 함께 만드는 행)을 DB에 직접 넣는다.
 add_member() {
     local email=$1 nickname=$2 phone=$3 role=$4
-    sql "INSERT INTO member (created_at, updated_at, birth_date, email, nickname, password, phone, role, status)
+    sql "$MEMBER_DB" "INSERT INTO member (created_at, updated_at, birth_date, email, nickname, password, phone, role, status)
          SELECT NOW(6), NOW(6), '1990-01-01', '$email', '$nickname', '$PASSWORD_HASH', '$phone', '$role', 'ACTIVE'
-         WHERE NOT EXISTS (SELECT 1 FROM member WHERE email = '$email');
-         INSERT INTO wallet (balance, created_at, member_id, updated_at, version)
-         SELECT 0, NOW(6), m.id, NOW(6), 0 FROM member m
-         WHERE m.email = '$email' AND NOT EXISTS (SELECT 1 FROM wallet w WHERE w.member_id = m.id);"
+         WHERE NOT EXISTS (SELECT 1 FROM member WHERE email = '$email');"
+    local member_id
+    member_id=$(sql "$MEMBER_DB" "SELECT id FROM member WHERE email = '$email'")
+    sql "$PAYMENT_DB" "INSERT INTO wallet (balance, created_at, member_id, updated_at, version)
+         SELECT 0, NOW(6), $member_id, NOW(6), 0
+         WHERE NOT EXISTS (SELECT 1 FROM wallet WHERE member_id = $member_id);"
     echo "회원: $email ($role)"
 }
 
@@ -64,31 +71,31 @@ add_member 'buyer@example.test' 'buyer' '010-0000-0002' 'BUYER'
 add_member 'seller@example.test' 'seller' '010-0000-0003' 'SELLER'
 
 # 구매자 기본 배송지 (주문서 자동 채움 확인용). 주소록 API가 없어 DB에 직접 넣는다.
-sql "INSERT INTO member_address (created_at, updated_at, basic_address, is_default, detail_address, receiver_name, receiver_phone, zip_code, member_id)
+sql "$MEMBER_DB" "INSERT INTO member_address (created_at, updated_at, basic_address, is_default, detail_address, receiver_name, receiver_phone, zip_code, member_id)
      SELECT NOW(6), NOW(6), '서울특별시 강남구 테헤란로 123', b'1', '4층 402호', '테스트 구매자', '010-0000-0002', '06234', m.id
      FROM member m
      WHERE m.email = 'buyer@example.test'
        AND NOT EXISTS (SELECT 1 FROM member_address a WHERE a.member_id = m.id AND a.is_default = b'1');"
 echo "기본 배송지: buyer@example.test"
 
-SELLER_ID=$(sql "SELECT id FROM member WHERE email = 'seller@example.test'")
+SELLER_ID=$(sql "$MEMBER_DB" "SELECT id FROM member WHERE email = 'seller@example.test'")
 
 # 판매자 정보(seller). 배송 · 정산 API는 회원 role이 아니라 이 행으로 판매자를 판별한다(없으면 403 DELIVERY_SELLER_ONLY).
 # 판매글의 sellerId(회원 id)와 seller.id를 같게 맞춘다. (BE가 둘을 같은 값으로 쓰는 동안)
-sql "INSERT INTO seller (id, created_at, updated_at, account_holder, account_number, bank_name, phone_number, seller_type, status, member_id)
+sql "$MEMBER_DB" "INSERT INTO seller (id, created_at, updated_at, account_holder, account_number, bank_name, phone_number, seller_type, status, member_id)
      SELECT $SELLER_ID, NOW(6), NOW(6), '테스트판매자', '1002000000000', 'KB', '01000000003', 'INDIVIDUAL', 'ACTIVE', $SELLER_ID
      WHERE NOT EXISTS (SELECT 1 FROM seller WHERE member_id = $SELLER_ID);"
 echo "판매자 정보: seller@example.test"
 
 # 판매글(post_sales_post)과 상품(product_product)이 함께 있어야 장바구니 · 주문에 쓸 수 있다.
 # 둘 중 하나라도 비어 있으면(BE 스키마 변경 · 테스트 정리 등으로 어긋난 상태) 이 판매자의 판매글을 지우고 다시 만든다.
-POSTS=$(sql "SELECT COUNT(*) FROM post_sales_post WHERE seller_id = $SELLER_ID")
-PRODUCTS=$(sql "SELECT COUNT(*) FROM product_product WHERE seller_id = $SELLER_ID")
+POSTS=$(sql "$PRODUCT_DB" "SELECT COUNT(*) FROM post_sales_post WHERE seller_id = $SELLER_ID")
+PRODUCTS=$(sql "$PRODUCT_DB" "SELECT COUNT(*) FROM product_product WHERE seller_id = $SELLER_ID")
 if [ "$POSTS" -gt 0 ] && [ "$PRODUCTS" -gt 0 ]; then
     echo "판매글: ${POSTS}건(상품 ${PRODUCTS}건) 있음 → 건너뜀"
     exit 0
 fi
-sql "DELETE i FROM post_product_image i JOIN post_product p ON p.id = i.product_id JOIN post_sales_post s ON s.id = p.sales_post_id WHERE s.seller_id = $SELLER_ID;
+sql "$PRODUCT_DB" "DELETE i FROM post_product_image i JOIN post_product p ON p.id = i.product_id JOIN post_sales_post s ON s.id = p.sales_post_id WHERE s.seller_id = $SELLER_ID;
      DELETE o FROM post_product_option o JOIN post_product p ON p.id = o.product_id JOIN post_sales_post s ON s.id = p.sales_post_id WHERE s.seller_id = $SELLER_ID;
      DELETE p FROM post_product p JOIN post_sales_post s ON s.id = p.sales_post_id WHERE s.seller_id = $SELLER_ID;
      DELETE FROM post_sales_post WHERE seller_id = $SELLER_ID;"
@@ -100,9 +107,9 @@ WORK_DIR=$(mktemp -d)
 DEVICE_TOKEN=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\n')
 DEVICE_HASH=$(printf '%s' "$DEVICE_TOKEN" | shasum -a 256 | cut -d' ' -f1)
 # 행을 넣기 전에 정리부터 걸어 둔다(넣는 도중 중단돼도 지워지게).
-trap 'sql "DELETE FROM trusted_device WHERE member_id = $SELLER_ID AND device_name = '"'"'seed-local'"'"';" || true; rm -rf "$WORK_DIR"' EXIT
+trap 'sql "$MEMBER_DB" "DELETE FROM trusted_device WHERE member_id = $SELLER_ID AND device_name = '"'"'seed-local'"'"';" || true; rm -rf "$WORK_DIR"' EXIT
 # BE는 KST(serverTimezone=Asia/Seoul) 벽시계 값으로 만료를 비교한다. MySQL 세션 시간대가 UTC여도 맞게 같은 요청 안에서 KST로 맞춘다.
-sql "SET time_zone = '+09:00';
+sql "$MEMBER_DB" "SET time_zone = '+09:00';
      INSERT INTO trusted_device (created_at, updated_at, device_name, expires_at, last_used_at, member_id, token_hash)
      VALUES (NOW(6), NOW(6), 'seed-local', NOW(6) + INTERVAL 10 MINUTE, NOW(6), $SELLER_ID, '$DEVICE_HASH');"
 LOGIN_STATUS=$(curl -sS -o "$WORK_DIR/login.json" -w '%{http_code}' -c "$WORK_DIR/cookies.txt" -b "trustedDevice=$DEVICE_TOKEN" \
