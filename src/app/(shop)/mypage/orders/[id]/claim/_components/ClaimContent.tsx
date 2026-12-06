@@ -7,7 +7,7 @@ import { useQueries } from '@tanstack/react-query';
 import { useGetMyClaims } from '@/api/generated/claim-controller/claim-controller';
 import { getGetDeliveryDetailsQueryOptions, useGetDeliveriesByOrder } from '@/api/generated/delivery-controller/delivery-controller';
 import type { DeliveryDetailResponse } from '@/api/generated/model';
-import { useGetDetail } from '@/api/generated/order-controller/order-controller';
+import { useGetDetailOrder } from '@/api/generated/order-controller/order-controller';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
 import { ROUTES } from '@/lib/routes';
@@ -25,7 +25,7 @@ export default function ClaimContent() {
     const orderId = Number(params.id);
     const validId = Number.isInteger(orderId) && orderId > 0;
 
-    const orderQuery = useGetDetail(orderId, { query: { enabled: validId, retry: retryUnlessHttp } });
+    const orderQuery = useGetDetailOrder(orderId, { query: { enabled: validId, retry: retryUnlessHttp } });
     const order = orderQuery.data?.data;
     // 결제 대기 · 취소가 아니면 배송을 조회한다(알 수 없는 상태가 와도 로딩에 갇히지 않게).
     const paid = !!order && order.status !== 'PAYMENT_PENDING' && order.status !== 'CANCELED';

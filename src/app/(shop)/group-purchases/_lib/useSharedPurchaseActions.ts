@@ -1,12 +1,12 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { getGetMyList3QueryKey } from '@/api/generated/shared-group-order-controller/shared-group-order-controller';
+import { getGetMyListSharedGroupOrderQueryKey } from '@/api/generated/shared-group-order-controller/shared-group-order-controller';
 import {
-    getGetDetail1QueryKey,
-    getGetMyList1QueryKey,
-    useCancel1,
-    useClose,
+    getGetDetailSharedGroupPurchaseQueryKey,
+    getGetMyListSharedGroupPurchaseQueryKey,
+    useCancelSharedGroupPurchase,
+    useCloseSharedGroupPurchase,
     useDuplicate,
     useIncreaseMaxParticipants,
     useKick,
@@ -19,8 +19,8 @@ import {
 export function useSharedPurchaseActions(id: number) {
     const queryClient = useQueryClient();
     const refresh = () => {
-        void queryClient.invalidateQueries({ queryKey: getGetDetail1QueryKey(id) });
-        void queryClient.invalidateQueries({ queryKey: getGetMyList1QueryKey() });
+        void queryClient.invalidateQueries({ queryKey: getGetDetailSharedGroupPurchaseQueryKey(id) });
+        void queryClient.invalidateQueries({ queryKey: getGetMyListSharedGroupPurchaseQueryKey() });
     };
     const mutation = { onSettled: refresh };
 
@@ -29,23 +29,23 @@ export function useSharedPurchaseActions(id: number) {
         // 호출하는 쪽에서 removeDetail로 지운다(떠 있는 상세 쿼리를 먼저 지우면 이동 전 화면이 잠깐 비어 보인다).
         leave: useLeave({
             mutation: {
-                onSuccess: () => void queryClient.invalidateQueries({ queryKey: getGetMyList1QueryKey() }),
+                onSuccess: () => void queryClient.invalidateQueries({ queryKey: getGetMyListSharedGroupPurchaseQueryKey() }),
                 onError: refresh,
             },
         }),
-        removeDetail: () => queryClient.removeQueries({ queryKey: getGetDetail1QueryKey(id) }),
+        removeDetail: () => queryClient.removeQueries({ queryKey: getGetDetailSharedGroupPurchaseQueryKey(id) }),
         kick: useKick({ mutation }),
         increaseMax: useIncreaseMaxParticipants({ mutation }),
         // 마감되면 BE가 같은 요청 안에서 공동 주문을 만든다. 내 공동 주문 목록도 함께 다시 받는다.
-        close: useClose({
+        close: useCloseSharedGroupPurchase({
             mutation: {
                 onSettled: () => {
                     refresh();
-                    void queryClient.invalidateQueries({ queryKey: getGetMyList3QueryKey() });
+                    void queryClient.invalidateQueries({ queryKey: getGetMyListSharedGroupOrderQueryKey() });
                 },
             },
         }),
-        cancel: useCancel1({ mutation }),
-        duplicate: useDuplicate({ mutation: { onSuccess: () => void queryClient.invalidateQueries({ queryKey: getGetMyList1QueryKey() }) } }),
+        cancel: useCancelSharedGroupPurchase({ mutation }),
+        duplicate: useDuplicate({ mutation: { onSuccess: () => void queryClient.invalidateQueries({ queryKey: getGetMyListSharedGroupPurchaseQueryKey() }) } }),
     };
 }

@@ -8,9 +8,9 @@ import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import {
-    getGetDetail1QueryKey,
-    getGetMyList1QueryKey,
-    useGetDetail1,
+    getGetDetailSharedGroupPurchaseQueryKey,
+    getGetMyListSharedGroupPurchaseQueryKey,
+    useGetDetailSharedGroupPurchase,
     useJoin,
 } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
 import { ApiError, errorMessage } from '@/api/http';
@@ -43,7 +43,7 @@ export default function InviteJoinView() {
 function InviteGate({ purchaseId, code }: { purchaseId: number | null; code: string }) {
     const router = useRouter();
     // 참여 여부 확인용. 다른 사람이 강퇴했을 수 있어 캐시를 쓰지 않는다.
-    const detail = useGetDetail1(purchaseId ?? 0, { query: { enabled: purchaseId !== null, staleTime: 0, gcTime: 0 } });
+    const detail = useGetDetailSharedGroupPurchase(purchaseId ?? 0, { query: { enabled: purchaseId !== null, staleTime: 0, gcTime: 0 } });
     const alreadyJoined = detail.data?.data !== undefined;
 
     useEffect(() => {
@@ -67,13 +67,13 @@ function JoinCard({ code }: { code: string }) {
         mutation: {
             onSuccess: (res) => {
                 const joined = res.data;
-                void queryClient.invalidateQueries({ queryKey: getGetMyList1QueryKey() });
+                void queryClient.invalidateQueries({ queryKey: getGetMyListSharedGroupPurchaseQueryKey() });
                 if (joined?.id === undefined) {
                     router.replace(ROUTES.groupPurchases);
                     return;
                 }
                 // 참여 응답이 곧 상세라 그대로 넣어 두면 상세 화면에서 다시 받지 않는다.
-                queryClient.setQueryData(getGetDetail1QueryKey(joined.id), res);
+                queryClient.setQueryData(getGetDetailSharedGroupPurchaseQueryKey(joined.id), res);
                 router.replace(ROUTES.groupPurchase(joined.id));
             },
         },

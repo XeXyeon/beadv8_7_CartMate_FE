@@ -5,7 +5,7 @@ import { Badge, Banner, Button, CheckboxInput, Dialog, DialogHeader, Heading, Te
 import { useQueries, useQueryClient } from '@tanstack/react-query';
 import { getGetDeliveryDetailsQueryOptions } from '@/api/generated/delivery-controller/delivery-controller';
 import type { OrderDetailItemResponse, OrderDetailResponse, RsDataOrderDetailResponse } from '@/api/generated/model';
-import { getGetDetailQueryKey, getGetMyListQueryKey, useCancel, useCancelPreview } from '@/api/generated/order-controller/order-controller';
+import { getGetDetailOrderQueryKey, getGetMyListOrderQueryKey, useCancelOrder, useCancelPreview } from '@/api/generated/order-controller/order-controller';
 import { errorMessage } from '@/api/http';
 import { buyerCancelLabel } from '@/lib/cancelReason';
 import { formatDateTime } from '@/lib/format';
@@ -200,11 +200,11 @@ function CancelItemsDialog({
     const remaining = (order.items ?? []).filter((item) => !item.canceledAt).length;
     const cancelsAll = orderItemIds.length === remaining;
 
-    const cancel = useCancel({
+    const cancel = useCancelOrder({
         mutation: {
             // 결제 완료 주문의 취소는 배송 서버 판정을 거쳐 끝난다. 응답을 받으면 고른 상품을 바로 "처리 중"으로 보여 준다.
             onSuccess: () => {
-                queryClient.setQueryData<RsDataOrderDetailResponse>(getGetDetailQueryKey(orderId), (prev) =>
+                queryClient.setQueryData<RsDataOrderDetailResponse>(getGetDetailOrderQueryKey(orderId), (prev) =>
                     prev?.data
                         ? {
                               ...prev,
@@ -220,8 +220,8 @@ function CancelItemsDialog({
                 onRequested();
             },
             onSettled: () => {
-                void queryClient.invalidateQueries({ queryKey: getGetDetailQueryKey(orderId) });
-                void queryClient.invalidateQueries({ queryKey: getGetMyListQueryKey() });
+                void queryClient.invalidateQueries({ queryKey: getGetDetailOrderQueryKey(orderId) });
+                void queryClient.invalidateQueries({ queryKey: getGetMyListOrderQueryKey() });
             },
         },
     });

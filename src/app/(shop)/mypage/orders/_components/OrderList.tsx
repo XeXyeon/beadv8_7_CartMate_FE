@@ -6,8 +6,8 @@ import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
-import { useGetMyList } from '@/api/generated/order-controller/order-controller';
-import { useGetMyList3 } from '@/api/generated/shared-group-order-controller/shared-group-order-controller';
+import { useGetMyListOrder } from '@/api/generated/order-controller/order-controller';
+import { useGetMyListSharedGroupOrder } from '@/api/generated/shared-group-order-controller/shared-group-order-controller';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
 import { parseKst } from '@/lib/format';
@@ -48,8 +48,8 @@ const TONE_VARIANT = { pending: 'warning', done: 'success', muted: 'neutral' } a
 // 주문 내역: 개인 주문과 공동 주문을 합쳐 최신순으로 보여 준다.
 // BE 목록은 페이지 없이 전부 내려오므로 구분·기간·검색·페이지는 화면에서 나눈다.
 export default function OrderList() {
-    const personal = useGetMyList();
-    const shared = useGetMyList3();
+    const personal = useGetMyListOrder();
+    const shared = useGetMyListSharedGroupOrder();
     const [tab, setTab] = useState<OrderTab>('all');
     const [period, setPeriod] = useState(0);
     // 기간 필터 기준 시각. 렌더 중에 현재 시각을 읽으면 프리렌더 값이 굳으므로(cacheComponents) 기간을 고를 때 계산한다.

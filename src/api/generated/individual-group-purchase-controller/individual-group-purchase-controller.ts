@@ -56,7 +56,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const getCreate1Url = () => {
+export const getCreateIndividualGroupPurchaseUrl = () => {
 
 
 
@@ -64,7 +64,7 @@ export const getCreate1Url = () => {
   return `/api/group-purchases/individual`
 }
 
-export const create1 = async (individualGroupPurchaseCreateRequest: IndividualGroupPurchaseCreateRequest, options?: Parameters<typeof http>[1]): Promise<RsDataIndividualGroupPurchaseCreateResponse> => {
+export const createIndividualGroupPurchase = async (individualGroupPurchaseCreateRequest: IndividualGroupPurchaseCreateRequest, options?: Parameters<typeof http>[1]): Promise<RsDataIndividualGroupPurchaseCreateResponse> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -80,7 +80,7 @@ export const create1 = async (individualGroupPurchaseCreateRequest: IndividualGr
     }
     return headers;
   };
-return http<RsDataIndividualGroupPurchaseCreateResponse>(getCreate1Url(),
+return http<RsDataIndividualGroupPurchaseCreateResponse>(getCreateIndividualGroupPurchaseUrl(),
   {
     ...options,
     method: 'POST',
@@ -93,13 +93,13 @@ return http<RsDataIndividualGroupPurchaseCreateResponse>(getCreate1Url(),
 
 
 
-export const getCreate1MutationKey = () => ['create1'] as const;
+export const getCreateIndividualGroupPurchaseMutationKey = () => ['createIndividualGroupPurchase'] as const;
 
-export const getCreate1MutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof create1>>, TError,Create1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof create1>>, TError,Create1MutationVariables, TContext> => {
+export const getCreateIndividualGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createIndividualGroupPurchase>>, TError,CreateIndividualGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof createIndividualGroupPurchase>>, TError,CreateIndividualGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getCreate1MutationKey();
+const mutationKey = getCreateIndividualGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -109,10 +109,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof create1>>, Create1MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createIndividualGroupPurchase>>, CreateIndividualGroupPurchaseMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  create1(data,requestOptions)
+          return  createIndividualGroupPurchase(data,requestOptions)
         }
 
 
@@ -122,20 +122,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type Create1MutationResult = NonNullable<Awaited<ReturnType<typeof create1>>>
-    export type Create1MutationBody = IndividualGroupPurchaseCreateRequest
-    export type Create1MutationError = unknown
-    export type Create1MutationVariables = {data: IndividualGroupPurchaseCreateRequest}
+    export type CreateIndividualGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof createIndividualGroupPurchase>>>
+    export type CreateIndividualGroupPurchaseMutationBody = IndividualGroupPurchaseCreateRequest
+    export type CreateIndividualGroupPurchaseMutationError = unknown
+    export type CreateIndividualGroupPurchaseMutationVariables = {data: IndividualGroupPurchaseCreateRequest}
 
-    export const useCreate1 = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof create1>>, TError,Create1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCreateIndividualGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createIndividualGroupPurchase>>, TError,CreateIndividualGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof create1>>,
+        Awaited<ReturnType<typeof createIndividualGroupPurchase>>,
         TError,
-        Create1MutationVariables,
+        CreateIndividualGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getCreate1MutationOptions(options), queryClient);
+      return useMutation(getCreateIndividualGroupPurchaseMutationOptions(options), queryClient);
     }
     export const getAddProductUrl = (id: number,) => {
 
@@ -219,7 +219,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getAddProductMutationOptions(options), queryClient);
     }
-    export const getClose1Url = (id: number,) => {
+    export const getCloseIndividualGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -227,9 +227,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/individual/${id}/close`
 }
 
-export const close1 = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
+export const closeIndividualGroupPurchase = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
-  return http<RsDataVoid>(getClose1Url(id),
+  return http<RsDataVoid>(getCloseIndividualGroupPurchaseUrl(id),
   {
     ...options,
     method: 'POST'
@@ -242,13 +242,13 @@ export const close1 = async (id: number, options?: Parameters<typeof http>[1]): 
 
 
 
-export const getClose1MutationKey = () => ['close1'] as const;
+export const getCloseIndividualGroupPurchaseMutationKey = () => ['closeIndividualGroupPurchase'] as const;
 
-export const getClose1MutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof close1>>, TError,Close1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof close1>>, TError,Close1MutationVariables, TContext> => {
+export const getCloseIndividualGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeIndividualGroupPurchase>>, TError,CloseIndividualGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof closeIndividualGroupPurchase>>, TError,CloseIndividualGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getClose1MutationKey();
+const mutationKey = getCloseIndividualGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -258,10 +258,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof close1>>, Close1MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof closeIndividualGroupPurchase>>, CloseIndividualGroupPurchaseMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  close1(id,requestOptions)
+          return  closeIndividualGroupPurchase(id,requestOptions)
         }
 
 
@@ -271,20 +271,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type Close1MutationResult = NonNullable<Awaited<ReturnType<typeof close1>>>
+    export type CloseIndividualGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof closeIndividualGroupPurchase>>>
 
-    export type Close1MutationError = unknown
-    export type Close1MutationVariables = {id: number}
+    export type CloseIndividualGroupPurchaseMutationError = unknown
+    export type CloseIndividualGroupPurchaseMutationVariables = {id: number}
 
-    export const useClose1 = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof close1>>, TError,Close1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCloseIndividualGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeIndividualGroupPurchase>>, TError,CloseIndividualGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof close1>>,
+        Awaited<ReturnType<typeof closeIndividualGroupPurchase>>,
         TError,
-        Close1MutationVariables,
+        CloseIndividualGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getClose1MutationOptions(options), queryClient);
+      return useMutation(getCloseIndividualGroupPurchaseMutationOptions(options), queryClient);
     }
     export const getChangeDeadlineUrl = (id: number,) => {
 
@@ -368,7 +368,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getChangeDeadlineMutationOptions(options), queryClient);
     }
-    export const getGetDetail2Url = (id: number,) => {
+    export const getGetDetailIndividualGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -376,9 +376,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/individual/${id}`
 }
 
-export const getDetail2 = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataIndividualGroupPurchaseDetailResponse> => {
+export const getDetailIndividualGroupPurchase = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataIndividualGroupPurchaseDetailResponse> => {
 
-  return http<RsDataIndividualGroupPurchaseDetailResponse>(getGetDetail2Url(id),
+  return http<RsDataIndividualGroupPurchaseDetailResponse>(getGetDetailIndividualGroupPurchaseUrl(id),
   {
     ...options,
     method: 'GET'
@@ -391,66 +391,66 @@ export const getDetail2 = async (id: number, options?: Parameters<typeof http>[1
 
 
 
-export const getGetDetail2QueryKey = (id: number,) => {
+export const getGetDetailIndividualGroupPurchaseQueryKey = (id: number,) => {
     return [
     `/api/group-purchases/individual/${id}`
     ] as const;
     }
 
 
-export const getGetDetail2QueryOptions = <TData = Awaited<ReturnType<typeof getDetail2>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail2>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetDetailIndividualGroupPurchaseQueryOptions = <TData = Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDetail2QueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetDetailIndividualGroupPurchaseQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetail2>>> = ({ signal }) => getDetail2(id, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>> = ({ signal }) => getDetailIndividualGroupPurchase(id, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetail2>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDetail2QueryResult = NonNullable<Awaited<ReturnType<typeof getDetail2>>>
-export type GetDetail2QueryError = unknown
+export type GetDetailIndividualGroupPurchaseQueryResult = NonNullable<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>>
+export type GetDetailIndividualGroupPurchaseQueryError = unknown
 
 
-export function useGetDetail2<TData = Awaited<ReturnType<typeof getDetail2>>, TError = unknown>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail2>>, TError, TData>> & Pick<
+export function useGetDetailIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail2>>,
+          Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getDetail2>>
+          Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail2<TData = Awaited<ReturnType<typeof getDetail2>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail2>>, TError, TData>> & Pick<
+export function useGetDetailIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail2>>,
+          Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getDetail2>>
+          Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail2<TData = Awaited<ReturnType<typeof getDetail2>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail2>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetDetail2<TData = Awaited<ReturnType<typeof getDetail2>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail2>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDetail2QueryOptions(id,options)
+  const queryOptions = getGetDetailIndividualGroupPurchaseQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -462,7 +462,7 @@ export function useGetDetail2<TData = Awaited<ReturnType<typeof getDetail2>>, TE
 
 
 
-export const getGetDashboardUrl = (id: number,) => {
+export const getGetDashboardIndividualGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -470,9 +470,9 @@ export const getGetDashboardUrl = (id: number,) => {
   return `/api/group-purchases/individual/${id}/dashboard`
 }
 
-export const getDashboard = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataIndividualGroupPurchaseDashboardResponse> => {
+export const getDashboardIndividualGroupPurchase = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataIndividualGroupPurchaseDashboardResponse> => {
 
-  return http<RsDataIndividualGroupPurchaseDashboardResponse>(getGetDashboardUrl(id),
+  return http<RsDataIndividualGroupPurchaseDashboardResponse>(getGetDashboardIndividualGroupPurchaseUrl(id),
   {
     ...options,
     method: 'GET'
@@ -485,66 +485,66 @@ export const getDashboard = async (id: number, options?: Parameters<typeof http>
 
 
 
-export const getGetDashboardQueryKey = (id: number,) => {
+export const getGetDashboardIndividualGroupPurchaseQueryKey = (id: number,) => {
     return [
     `/api/group-purchases/individual/${id}/dashboard`
     ] as const;
     }
 
 
-export const getGetDashboardQueryOptions = <TData = Awaited<ReturnType<typeof getDashboard>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboard>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetDashboardIndividualGroupPurchaseQueryOptions = <TData = Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDashboardQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetDashboardIndividualGroupPurchaseQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDashboard>>> = ({ signal }) => getDashboard(id, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>> = ({ signal }) => getDashboardIndividualGroupPurchase(id, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDashboard>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDashboardQueryResult = NonNullable<Awaited<ReturnType<typeof getDashboard>>>
-export type GetDashboardQueryError = unknown
+export type GetDashboardIndividualGroupPurchaseQueryResult = NonNullable<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>>
+export type GetDashboardIndividualGroupPurchaseQueryError = unknown
 
 
-export function useGetDashboard<TData = Awaited<ReturnType<typeof getDashboard>>, TError = unknown>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboard>>, TError, TData>> & Pick<
+export function useGetDashboardIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDashboard>>,
+          Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getDashboard>>
+          Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDashboard<TData = Awaited<ReturnType<typeof getDashboard>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboard>>, TError, TData>> & Pick<
+export function useGetDashboardIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDashboard>>,
+          Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getDashboard>>
+          Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDashboard<TData = Awaited<ReturnType<typeof getDashboard>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboard>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDashboardIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetDashboard<TData = Awaited<ReturnType<typeof getDashboard>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboard>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDashboardIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDashboardIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDashboardQueryOptions(id,options)
+  const queryOptions = getGetDashboardIndividualGroupPurchaseQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -556,7 +556,7 @@ export function useGetDashboard<TData = Awaited<ReturnType<typeof getDashboard>>
 
 
 
-export const getGetMyList2Url = () => {
+export const getGetMyListIndividualGroupPurchaseUrl = () => {
 
 
 
@@ -564,9 +564,9 @@ export const getGetMyList2Url = () => {
   return `/api/group-purchases/individual/me`
 }
 
-export const getMyList2 = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListIndividualGroupPurchaseSummaryResponse> => {
+export const getMyListIndividualGroupPurchase = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListIndividualGroupPurchaseSummaryResponse> => {
 
-  return http<RsDataListIndividualGroupPurchaseSummaryResponse>(getGetMyList2Url(),
+  return http<RsDataListIndividualGroupPurchaseSummaryResponse>(getGetMyListIndividualGroupPurchaseUrl(),
   {
     ...options,
     method: 'GET'
@@ -579,66 +579,66 @@ export const getMyList2 = async ( options?: Parameters<typeof http>[1]): Promise
 
 
 
-export const getGetMyList2QueryKey = () => {
+export const getGetMyListIndividualGroupPurchaseQueryKey = () => {
     return [
     `/api/group-purchases/individual/me`
     ] as const;
     }
 
 
-export const getGetMyList2QueryOptions = <TData = Awaited<ReturnType<typeof getMyList2>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList2>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetMyListIndividualGroupPurchaseQueryOptions = <TData = Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetMyList2QueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetMyListIndividualGroupPurchaseQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyList2>>> = ({ signal }) => getMyList2({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>> = ({ signal }) => getMyListIndividualGroupPurchase({ signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyList2>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetMyList2QueryResult = NonNullable<Awaited<ReturnType<typeof getMyList2>>>
-export type GetMyList2QueryError = unknown
+export type GetMyListIndividualGroupPurchaseQueryResult = NonNullable<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>>
+export type GetMyListIndividualGroupPurchaseQueryError = unknown
 
 
-export function useGetMyList2<TData = Awaited<ReturnType<typeof getMyList2>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList2>>, TError, TData>> & Pick<
+export function useGetMyListIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList2>>,
+          Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getMyList2>>
+          Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList2<TData = Awaited<ReturnType<typeof getMyList2>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList2>>, TError, TData>> & Pick<
+export function useGetMyListIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList2>>,
+          Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getMyList2>>
+          Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList2<TData = Awaited<ReturnType<typeof getMyList2>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList2>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetMyList2<TData = Awaited<ReturnType<typeof getMyList2>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList2>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListIndividualGroupPurchase<TData = Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListIndividualGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetMyList2QueryOptions(options)
+  const queryOptions = getGetMyListIndividualGroupPurchaseQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

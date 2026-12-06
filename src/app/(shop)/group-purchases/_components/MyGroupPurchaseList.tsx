@@ -6,7 +6,7 @@ import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
-import { useGetMyList1 } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
+import { useGetMyListSharedGroupPurchase } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
 import type { SharedGroupPurchaseSummaryResponse } from '@/api/generated/model';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
@@ -27,7 +27,7 @@ type Row = SharedGroupPurchaseSummaryResponse & { id: number };
 // 내가 만들었거나 참여한 공동물품 공동구매 목록 (최근 만든 순, BE 정렬 그대로)
 export default function MyGroupPurchaseList() {
     const [filter, setFilter] = useState<Filter>('all');
-    const list = useGetMyList1();
+    const list = useGetMyListSharedGroupPurchase();
 
     const rows = (list.data?.data ?? []).filter((row): row is Row => typeof row.id === 'number');
     const visible = rows.filter((row) => filter === 'all' || (filter === 'created' ? row.creator : !row.creator));

@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
-import { getGetMyList1QueryKey, useCreate } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
+import { getGetMyListSharedGroupPurchaseQueryKey, useCreateSharedGroupPurchase } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
 import { useCurrentUser } from '@/lib/auth';
@@ -49,10 +49,10 @@ export default function CreateGroupPurchaseForm() {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { user } = useCurrentUser();
-    const createPurchase = useCreate({
+    const createPurchase = useCreateSharedGroupPurchase({
         mutation: {
             onSuccess: (res) => {
-                void queryClient.invalidateQueries({ queryKey: getGetMyList1QueryKey() });
+                void queryClient.invalidateQueries({ queryKey: getGetMyListSharedGroupPurchaseQueryKey() });
                 const id = res.data?.id;
                 // 응답에 id 가 없으면 완료 화면을 열 수 없으니 목록으로 보낸다. (만들어진 공동구매는 목록에 보인다)
                 router.push(id !== undefined ? `${ROUTES.groupPurchaseCreated}?id=${id}` : ROUTES.groupPurchases);

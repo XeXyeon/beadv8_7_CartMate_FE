@@ -60,7 +60,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const getCreateUrl = () => {
+export const getCreateSharedGroupPurchaseUrl = () => {
 
 
 
@@ -68,7 +68,7 @@ export const getCreateUrl = () => {
   return `/api/group-purchases/shared`
 }
 
-export const create = async (sharedGroupPurchaseCreateRequest: SharedGroupPurchaseCreateRequest, options?: Parameters<typeof http>[1]): Promise<RsDataSharedGroupPurchaseCreateResponse> => {
+export const createSharedGroupPurchase = async (sharedGroupPurchaseCreateRequest: SharedGroupPurchaseCreateRequest, options?: Parameters<typeof http>[1]): Promise<RsDataSharedGroupPurchaseCreateResponse> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -84,7 +84,7 @@ export const create = async (sharedGroupPurchaseCreateRequest: SharedGroupPurcha
     }
     return headers;
   };
-return http<RsDataSharedGroupPurchaseCreateResponse>(getCreateUrl(),
+return http<RsDataSharedGroupPurchaseCreateResponse>(getCreateSharedGroupPurchaseUrl(),
   {
     ...options,
     method: 'POST',
@@ -97,13 +97,13 @@ return http<RsDataSharedGroupPurchaseCreateResponse>(getCreateUrl(),
 
 
 
-export const getCreateMutationKey = () => ['create'] as const;
+export const getCreateSharedGroupPurchaseMutationKey = () => ['createSharedGroupPurchase'] as const;
 
-export const getCreateMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof create>>, TError,CreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof create>>, TError,CreateMutationVariables, TContext> => {
+export const getCreateSharedGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSharedGroupPurchase>>, TError,CreateSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSharedGroupPurchase>>, TError,CreateSharedGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getCreateMutationKey();
+const mutationKey = getCreateSharedGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -113,10 +113,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof create>>, CreateMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSharedGroupPurchase>>, CreateSharedGroupPurchaseMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  create(data,requestOptions)
+          return  createSharedGroupPurchase(data,requestOptions)
         }
 
 
@@ -126,22 +126,22 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type CreateMutationResult = NonNullable<Awaited<ReturnType<typeof create>>>
-    export type CreateMutationBody = SharedGroupPurchaseCreateRequest
-    export type CreateMutationError = unknown
-    export type CreateMutationVariables = {data: SharedGroupPurchaseCreateRequest}
+    export type CreateSharedGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof createSharedGroupPurchase>>>
+    export type CreateSharedGroupPurchaseMutationBody = SharedGroupPurchaseCreateRequest
+    export type CreateSharedGroupPurchaseMutationError = unknown
+    export type CreateSharedGroupPurchaseMutationVariables = {data: SharedGroupPurchaseCreateRequest}
 
-    export const useCreate = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof create>>, TError,CreateMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCreateSharedGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSharedGroupPurchase>>, TError,CreateSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof create>>,
+        Awaited<ReturnType<typeof createSharedGroupPurchase>>,
         TError,
-        CreateMutationVariables,
+        CreateSharedGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getCreateMutationOptions(options), queryClient);
+      return useMutation(getCreateSharedGroupPurchaseMutationOptions(options), queryClient);
     }
-    export const getAddItemUrl = (id: number,) => {
+    export const getAddItemSharedGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -149,7 +149,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/shared/${id}/items`
 }
 
-export const addItem = async (id: number,
+export const addItemSharedGroupPurchase = async (id: number,
     sharedGroupPurchaseItemAddRequest: SharedGroupPurchaseItemAddRequest, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
@@ -166,7 +166,7 @@ export const addItem = async (id: number,
     }
     return headers;
   };
-return http<RsDataVoid>(getAddItemUrl(id),
+return http<RsDataVoid>(getAddItemSharedGroupPurchaseUrl(id),
   {
     ...options,
     method: 'POST',
@@ -179,13 +179,13 @@ return http<RsDataVoid>(getAddItemUrl(id),
 
 
 
-export const getAddItemMutationKey = () => ['addItem'] as const;
+export const getAddItemSharedGroupPurchaseMutationKey = () => ['addItemSharedGroupPurchase'] as const;
 
-export const getAddItemMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItem>>, TError,AddItemMutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof addItem>>, TError,AddItemMutationVariables, TContext> => {
+export const getAddItemSharedGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItemSharedGroupPurchase>>, TError,AddItemSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof addItemSharedGroupPurchase>>, TError,AddItemSharedGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getAddItemMutationKey();
+const mutationKey = getAddItemSharedGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -195,10 +195,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addItem>>, AddItemMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addItemSharedGroupPurchase>>, AddItemSharedGroupPurchaseMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  addItem(id,data,requestOptions)
+          return  addItemSharedGroupPurchase(id,data,requestOptions)
         }
 
 
@@ -208,20 +208,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type AddItemMutationResult = NonNullable<Awaited<ReturnType<typeof addItem>>>
-    export type AddItemMutationBody = SharedGroupPurchaseItemAddRequest
-    export type AddItemMutationError = unknown
-    export type AddItemMutationVariables = {id: number;data: SharedGroupPurchaseItemAddRequest}
+    export type AddItemSharedGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof addItemSharedGroupPurchase>>>
+    export type AddItemSharedGroupPurchaseMutationBody = SharedGroupPurchaseItemAddRequest
+    export type AddItemSharedGroupPurchaseMutationError = unknown
+    export type AddItemSharedGroupPurchaseMutationVariables = {id: number;data: SharedGroupPurchaseItemAddRequest}
 
-    export const useAddItem = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItem>>, TError,AddItemMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useAddItemSharedGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItemSharedGroupPurchase>>, TError,AddItemSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof addItem>>,
+        Awaited<ReturnType<typeof addItemSharedGroupPurchase>>,
         TError,
-        AddItemMutationVariables,
+        AddItemSharedGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getAddItemMutationOptions(options), queryClient);
+      return useMutation(getAddItemSharedGroupPurchaseMutationOptions(options), queryClient);
     }
     export const getDuplicateUrl = (id: number,) => {
 
@@ -290,7 +290,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getDuplicateMutationOptions(options), queryClient);
     }
-    export const getCloseUrl = (id: number,) => {
+    export const getCloseSharedGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -298,9 +298,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/shared/${id}/close`
 }
 
-export const close = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
+export const closeSharedGroupPurchase = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
-  return http<RsDataVoid>(getCloseUrl(id),
+  return http<RsDataVoid>(getCloseSharedGroupPurchaseUrl(id),
   {
     ...options,
     method: 'POST'
@@ -313,13 +313,13 @@ export const close = async (id: number, options?: Parameters<typeof http>[1]): P
 
 
 
-export const getCloseMutationKey = () => ['close'] as const;
+export const getCloseSharedGroupPurchaseMutationKey = () => ['closeSharedGroupPurchase'] as const;
 
-export const getCloseMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof close>>, TError,CloseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof close>>, TError,CloseMutationVariables, TContext> => {
+export const getCloseSharedGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeSharedGroupPurchase>>, TError,CloseSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof closeSharedGroupPurchase>>, TError,CloseSharedGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getCloseMutationKey();
+const mutationKey = getCloseSharedGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -329,10 +329,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof close>>, CloseMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof closeSharedGroupPurchase>>, CloseSharedGroupPurchaseMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  close(id,requestOptions)
+          return  closeSharedGroupPurchase(id,requestOptions)
         }
 
 
@@ -342,22 +342,22 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type CloseMutationResult = NonNullable<Awaited<ReturnType<typeof close>>>
+    export type CloseSharedGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof closeSharedGroupPurchase>>>
 
-    export type CloseMutationError = unknown
-    export type CloseMutationVariables = {id: number}
+    export type CloseSharedGroupPurchaseMutationError = unknown
+    export type CloseSharedGroupPurchaseMutationVariables = {id: number}
 
-    export const useClose = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof close>>, TError,CloseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCloseSharedGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof closeSharedGroupPurchase>>, TError,CloseSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof close>>,
+        Awaited<ReturnType<typeof closeSharedGroupPurchase>>,
         TError,
-        CloseMutationVariables,
+        CloseSharedGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getCloseMutationOptions(options), queryClient);
+      return useMutation(getCloseSharedGroupPurchaseMutationOptions(options), queryClient);
     }
-    export const getCancel1Url = (id: number,) => {
+    export const getCancelSharedGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -365,9 +365,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/shared/${id}/cancel`
 }
 
-export const cancel1 = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
+export const cancelSharedGroupPurchase = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
-  return http<RsDataVoid>(getCancel1Url(id),
+  return http<RsDataVoid>(getCancelSharedGroupPurchaseUrl(id),
   {
     ...options,
     method: 'POST'
@@ -380,13 +380,13 @@ export const cancel1 = async (id: number, options?: Parameters<typeof http>[1]):
 
 
 
-export const getCancel1MutationKey = () => ['cancel1'] as const;
+export const getCancelSharedGroupPurchaseMutationKey = () => ['cancelSharedGroupPurchase'] as const;
 
-export const getCancel1MutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel1>>, TError,Cancel1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof cancel1>>, TError,Cancel1MutationVariables, TContext> => {
+export const getCancelSharedGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelSharedGroupPurchase>>, TError,CancelSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof cancelSharedGroupPurchase>>, TError,CancelSharedGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getCancel1MutationKey();
+const mutationKey = getCancelSharedGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -396,10 +396,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancel1>>, Cancel1MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelSharedGroupPurchase>>, CancelSharedGroupPurchaseMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  cancel1(id,requestOptions)
+          return  cancelSharedGroupPurchase(id,requestOptions)
         }
 
 
@@ -409,20 +409,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type Cancel1MutationResult = NonNullable<Awaited<ReturnType<typeof cancel1>>>
+    export type CancelSharedGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof cancelSharedGroupPurchase>>>
 
-    export type Cancel1MutationError = unknown
-    export type Cancel1MutationVariables = {id: number}
+    export type CancelSharedGroupPurchaseMutationError = unknown
+    export type CancelSharedGroupPurchaseMutationVariables = {id: number}
 
-    export const useCancel1 = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel1>>, TError,Cancel1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCancelSharedGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelSharedGroupPurchase>>, TError,CancelSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof cancel1>>,
+        Awaited<ReturnType<typeof cancelSharedGroupPurchase>>,
         TError,
-        Cancel1MutationVariables,
+        CancelSharedGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getCancel1MutationOptions(options), queryClient);
+      return useMutation(getCancelSharedGroupPurchaseMutationOptions(options), queryClient);
     }
     export const getJoinUrl = () => {
 
@@ -839,7 +839,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getChangeItemOptionMutationOptions(options), queryClient);
     }
-    export const getGetDetail1Url = (id: number,) => {
+    export const getGetDetailSharedGroupPurchaseUrl = (id: number,) => {
 
 
 
@@ -847,9 +847,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/shared/${id}`
 }
 
-export const getDetail1 = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataSharedGroupPurchaseDetailResponse> => {
+export const getDetailSharedGroupPurchase = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataSharedGroupPurchaseDetailResponse> => {
 
-  return http<RsDataSharedGroupPurchaseDetailResponse>(getGetDetail1Url(id),
+  return http<RsDataSharedGroupPurchaseDetailResponse>(getGetDetailSharedGroupPurchaseUrl(id),
   {
     ...options,
     method: 'GET'
@@ -862,66 +862,66 @@ export const getDetail1 = async (id: number, options?: Parameters<typeof http>[1
 
 
 
-export const getGetDetail1QueryKey = (id: number,) => {
+export const getGetDetailSharedGroupPurchaseQueryKey = (id: number,) => {
     return [
     `/api/group-purchases/shared/${id}`
     ] as const;
     }
 
 
-export const getGetDetail1QueryOptions = <TData = Awaited<ReturnType<typeof getDetail1>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail1>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetDetailSharedGroupPurchaseQueryOptions = <TData = Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDetail1QueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetDetailSharedGroupPurchaseQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetail1>>> = ({ signal }) => getDetail1(id, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>> = ({ signal }) => getDetailSharedGroupPurchase(id, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetail1>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDetail1QueryResult = NonNullable<Awaited<ReturnType<typeof getDetail1>>>
-export type GetDetail1QueryError = unknown
+export type GetDetailSharedGroupPurchaseQueryResult = NonNullable<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>>
+export type GetDetailSharedGroupPurchaseQueryError = unknown
 
 
-export function useGetDetail1<TData = Awaited<ReturnType<typeof getDetail1>>, TError = unknown>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail1>>, TError, TData>> & Pick<
+export function useGetDetailSharedGroupPurchase<TData = Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail1>>,
+          Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getDetail1>>
+          Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail1<TData = Awaited<ReturnType<typeof getDetail1>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail1>>, TError, TData>> & Pick<
+export function useGetDetailSharedGroupPurchase<TData = Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail1>>,
+          Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getDetail1>>
+          Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail1<TData = Awaited<ReturnType<typeof getDetail1>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail1>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailSharedGroupPurchase<TData = Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetDetail1<TData = Awaited<ReturnType<typeof getDetail1>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail1>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailSharedGroupPurchase<TData = Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDetail1QueryOptions(id,options)
+  const queryOptions = getGetDetailSharedGroupPurchaseQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -933,7 +933,7 @@ export function useGetDetail1<TData = Awaited<ReturnType<typeof getDetail1>>, TE
 
 
 
-export const getGetMyList1Url = () => {
+export const getGetMyListSharedGroupPurchaseUrl = () => {
 
 
 
@@ -941,9 +941,9 @@ export const getGetMyList1Url = () => {
   return `/api/group-purchases/shared/me`
 }
 
-export const getMyList1 = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListSharedGroupPurchaseSummaryResponse> => {
+export const getMyListSharedGroupPurchase = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListSharedGroupPurchaseSummaryResponse> => {
 
-  return http<RsDataListSharedGroupPurchaseSummaryResponse>(getGetMyList1Url(),
+  return http<RsDataListSharedGroupPurchaseSummaryResponse>(getGetMyListSharedGroupPurchaseUrl(),
   {
     ...options,
     method: 'GET'
@@ -956,66 +956,66 @@ export const getMyList1 = async ( options?: Parameters<typeof http>[1]): Promise
 
 
 
-export const getGetMyList1QueryKey = () => {
+export const getGetMyListSharedGroupPurchaseQueryKey = () => {
     return [
     `/api/group-purchases/shared/me`
     ] as const;
     }
 
 
-export const getGetMyList1QueryOptions = <TData = Awaited<ReturnType<typeof getMyList1>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList1>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetMyListSharedGroupPurchaseQueryOptions = <TData = Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetMyList1QueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetMyListSharedGroupPurchaseQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyList1>>> = ({ signal }) => getMyList1({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>> = ({ signal }) => getMyListSharedGroupPurchase({ signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyList1>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetMyList1QueryResult = NonNullable<Awaited<ReturnType<typeof getMyList1>>>
-export type GetMyList1QueryError = unknown
+export type GetMyListSharedGroupPurchaseQueryResult = NonNullable<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>>
+export type GetMyListSharedGroupPurchaseQueryError = unknown
 
 
-export function useGetMyList1<TData = Awaited<ReturnType<typeof getMyList1>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList1>>, TError, TData>> & Pick<
+export function useGetMyListSharedGroupPurchase<TData = Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList1>>,
+          Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getMyList1>>
+          Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList1<TData = Awaited<ReturnType<typeof getMyList1>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList1>>, TError, TData>> & Pick<
+export function useGetMyListSharedGroupPurchase<TData = Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList1>>,
+          Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>,
           TError,
-          Awaited<ReturnType<typeof getMyList1>>
+          Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList1<TData = Awaited<ReturnType<typeof getMyList1>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList1>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListSharedGroupPurchase<TData = Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetMyList1<TData = Awaited<ReturnType<typeof getMyList1>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList1>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListSharedGroupPurchase<TData = Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupPurchase>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetMyList1QueryOptions(options)
+  const queryOptions = getGetMyListSharedGroupPurchaseQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1163,7 +1163,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getLeaveMutationOptions(options), queryClient);
     }
-    export const getRemoveItem1Url = (id: number,
+    export const getRemoveItemSharedGroupPurchaseUrl = (id: number,
     itemId: number,) => {
 
 
@@ -1172,10 +1172,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/group-purchases/shared/${id}/items/${itemId}`
 }
 
-export const removeItem1 = async (id: number,
+export const removeItemSharedGroupPurchase = async (id: number,
     itemId: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
-  return http<RsDataVoid>(getRemoveItem1Url(id,itemId),
+  return http<RsDataVoid>(getRemoveItemSharedGroupPurchaseUrl(id,itemId),
   {
     ...options,
     method: 'DELETE'
@@ -1188,13 +1188,13 @@ export const removeItem1 = async (id: number,
 
 
 
-export const getRemoveItem1MutationKey = () => ['removeItem1'] as const;
+export const getRemoveItemSharedGroupPurchaseMutationKey = () => ['removeItemSharedGroupPurchase'] as const;
 
-export const getRemoveItem1MutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItem1>>, TError,RemoveItem1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof removeItem1>>, TError,RemoveItem1MutationVariables, TContext> => {
+export const getRemoveItemSharedGroupPurchaseMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItemSharedGroupPurchase>>, TError,RemoveItemSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeItemSharedGroupPurchase>>, TError,RemoveItemSharedGroupPurchaseMutationVariables, TContext> => {
 
-const mutationKey = getRemoveItem1MutationKey();
+const mutationKey = getRemoveItemSharedGroupPurchaseMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1204,10 +1204,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeItem1>>, RemoveItem1MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeItemSharedGroupPurchase>>, RemoveItemSharedGroupPurchaseMutationVariables> = (props) => {
           const {id,itemId} = props ?? {};
 
-          return  removeItem1(id,itemId,requestOptions)
+          return  removeItemSharedGroupPurchase(id,itemId,requestOptions)
         }
 
 
@@ -1217,18 +1217,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type RemoveItem1MutationResult = NonNullable<Awaited<ReturnType<typeof removeItem1>>>
+    export type RemoveItemSharedGroupPurchaseMutationResult = NonNullable<Awaited<ReturnType<typeof removeItemSharedGroupPurchase>>>
 
-    export type RemoveItem1MutationError = unknown
-    export type RemoveItem1MutationVariables = {id: number;itemId: number}
+    export type RemoveItemSharedGroupPurchaseMutationError = unknown
+    export type RemoveItemSharedGroupPurchaseMutationVariables = {id: number;itemId: number}
 
-    export const useRemoveItem1 = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItem1>>, TError,RemoveItem1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useRemoveItemSharedGroupPurchase = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItemSharedGroupPurchase>>, TError,RemoveItemSharedGroupPurchaseMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof removeItem1>>,
+        Awaited<ReturnType<typeof removeItemSharedGroupPurchase>>,
         TError,
-        RemoveItem1MutationVariables,
+        RemoveItemSharedGroupPurchaseMutationVariables,
         TContext
       > => {
-      return useMutation(getRemoveItem1MutationOptions(options), queryClient);
+      return useMutation(getRemoveItemSharedGroupPurchaseMutationOptions(options), queryClient);
     }

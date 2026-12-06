@@ -243,7 +243,7 @@ export function useSharedGroupOrderCouponOptions<TData = Awaited<ReturnType<type
 
 
 
-export const getCancel2Url = (id: number,) => {
+export const getCancelSharedGroupOrderUrl = (id: number,) => {
 
 
 
@@ -251,9 +251,9 @@ export const getCancel2Url = (id: number,) => {
   return `/api/group-orders/shared/${id}/cancel`
 }
 
-export const cancel2 = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
+export const cancelSharedGroupOrder = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
-  return http<RsDataVoid>(getCancel2Url(id),
+  return http<RsDataVoid>(getCancelSharedGroupOrderUrl(id),
   {
     ...options,
     method: 'POST'
@@ -266,13 +266,13 @@ export const cancel2 = async (id: number, options?: Parameters<typeof http>[1]):
 
 
 
-export const getCancel2MutationKey = () => ['cancel2'] as const;
+export const getCancelSharedGroupOrderMutationKey = () => ['cancelSharedGroupOrder'] as const;
 
-export const getCancel2MutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel2>>, TError,Cancel2MutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof cancel2>>, TError,Cancel2MutationVariables, TContext> => {
+export const getCancelSharedGroupOrderMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelSharedGroupOrder>>, TError,CancelSharedGroupOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof cancelSharedGroupOrder>>, TError,CancelSharedGroupOrderMutationVariables, TContext> => {
 
-const mutationKey = getCancel2MutationKey();
+const mutationKey = getCancelSharedGroupOrderMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -282,10 +282,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancel2>>, Cancel2MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelSharedGroupOrder>>, CancelSharedGroupOrderMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  cancel2(id,requestOptions)
+          return  cancelSharedGroupOrder(id,requestOptions)
         }
 
 
@@ -295,20 +295,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type Cancel2MutationResult = NonNullable<Awaited<ReturnType<typeof cancel2>>>
+    export type CancelSharedGroupOrderMutationResult = NonNullable<Awaited<ReturnType<typeof cancelSharedGroupOrder>>>
 
-    export type Cancel2MutationError = unknown
-    export type Cancel2MutationVariables = {id: number}
+    export type CancelSharedGroupOrderMutationError = unknown
+    export type CancelSharedGroupOrderMutationVariables = {id: number}
 
-    export const useCancel2 = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel2>>, TError,Cancel2MutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCancelSharedGroupOrder = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelSharedGroupOrder>>, TError,CancelSharedGroupOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof cancel2>>,
+        Awaited<ReturnType<typeof cancelSharedGroupOrder>>,
         TError,
-        Cancel2MutationVariables,
+        CancelSharedGroupOrderMutationVariables,
         TContext
       > => {
-      return useMutation(getCancel2MutationOptions(options), queryClient);
+      return useMutation(getCancelSharedGroupOrderMutationOptions(options), queryClient);
     }
     export const getGetSharedGroupOrderByPurchaseUrl = (params: GetSharedGroupOrderByPurchaseParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -417,7 +417,7 @@ export function useGetSharedGroupOrderByPurchase<TData = Awaited<ReturnType<type
 
 
 
-export const getGetDetail3Url = (id: number,) => {
+export const getGetDetailSharedGroupOrderUrl = (id: number,) => {
 
 
 
@@ -425,9 +425,9 @@ export const getGetDetail3Url = (id: number,) => {
   return `/api/group-orders/shared/${id}`
 }
 
-export const getDetail3 = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataSharedGroupOrderDetailResponse> => {
+export const getDetailSharedGroupOrder = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataSharedGroupOrderDetailResponse> => {
 
-  return http<RsDataSharedGroupOrderDetailResponse>(getGetDetail3Url(id),
+  return http<RsDataSharedGroupOrderDetailResponse>(getGetDetailSharedGroupOrderUrl(id),
   {
     ...options,
     method: 'GET'
@@ -440,66 +440,66 @@ export const getDetail3 = async (id: number, options?: Parameters<typeof http>[1
 
 
 
-export const getGetDetail3QueryKey = (id: number,) => {
+export const getGetDetailSharedGroupOrderQueryKey = (id: number,) => {
     return [
     `/api/group-orders/shared/${id}`
     ] as const;
     }
 
 
-export const getGetDetail3QueryOptions = <TData = Awaited<ReturnType<typeof getDetail3>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail3>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetDetailSharedGroupOrderQueryOptions = <TData = Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDetail3QueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetDetailSharedGroupOrderQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetail3>>> = ({ signal }) => getDetail3(id, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>> = ({ signal }) => getDetailSharedGroupOrder(id, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetail3>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDetail3QueryResult = NonNullable<Awaited<ReturnType<typeof getDetail3>>>
-export type GetDetail3QueryError = unknown
+export type GetDetailSharedGroupOrderQueryResult = NonNullable<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>>
+export type GetDetailSharedGroupOrderQueryError = unknown
 
 
-export function useGetDetail3<TData = Awaited<ReturnType<typeof getDetail3>>, TError = unknown>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail3>>, TError, TData>> & Pick<
+export function useGetDetailSharedGroupOrder<TData = Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail3>>,
+          Awaited<ReturnType<typeof getDetailSharedGroupOrder>>,
           TError,
-          Awaited<ReturnType<typeof getDetail3>>
+          Awaited<ReturnType<typeof getDetailSharedGroupOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail3<TData = Awaited<ReturnType<typeof getDetail3>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail3>>, TError, TData>> & Pick<
+export function useGetDetailSharedGroupOrder<TData = Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail3>>,
+          Awaited<ReturnType<typeof getDetailSharedGroupOrder>>,
           TError,
-          Awaited<ReturnType<typeof getDetail3>>
+          Awaited<ReturnType<typeof getDetailSharedGroupOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail3<TData = Awaited<ReturnType<typeof getDetail3>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail3>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailSharedGroupOrder<TData = Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetDetail3<TData = Awaited<ReturnType<typeof getDetail3>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail3>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailSharedGroupOrder<TData = Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailSharedGroupOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDetail3QueryOptions(id,options)
+  const queryOptions = getGetDetailSharedGroupOrderQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -511,7 +511,7 @@ export function useGetDetail3<TData = Awaited<ReturnType<typeof getDetail3>>, TE
 
 
 
-export const getGetMyList3Url = () => {
+export const getGetMyListSharedGroupOrderUrl = () => {
 
 
 
@@ -519,9 +519,9 @@ export const getGetMyList3Url = () => {
   return `/api/group-orders/shared/me`
 }
 
-export const getMyList3 = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListSharedGroupOrderSummaryResponse> => {
+export const getMyListSharedGroupOrder = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListSharedGroupOrderSummaryResponse> => {
 
-  return http<RsDataListSharedGroupOrderSummaryResponse>(getGetMyList3Url(),
+  return http<RsDataListSharedGroupOrderSummaryResponse>(getGetMyListSharedGroupOrderUrl(),
   {
     ...options,
     method: 'GET'
@@ -534,66 +534,66 @@ export const getMyList3 = async ( options?: Parameters<typeof http>[1]): Promise
 
 
 
-export const getGetMyList3QueryKey = () => {
+export const getGetMyListSharedGroupOrderQueryKey = () => {
     return [
     `/api/group-orders/shared/me`
     ] as const;
     }
 
 
-export const getGetMyList3QueryOptions = <TData = Awaited<ReturnType<typeof getMyList3>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList3>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetMyListSharedGroupOrderQueryOptions = <TData = Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetMyList3QueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetMyListSharedGroupOrderQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyList3>>> = ({ signal }) => getMyList3({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>> = ({ signal }) => getMyListSharedGroupOrder({ signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyList3>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetMyList3QueryResult = NonNullable<Awaited<ReturnType<typeof getMyList3>>>
-export type GetMyList3QueryError = unknown
+export type GetMyListSharedGroupOrderQueryResult = NonNullable<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>>
+export type GetMyListSharedGroupOrderQueryError = unknown
 
 
-export function useGetMyList3<TData = Awaited<ReturnType<typeof getMyList3>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList3>>, TError, TData>> & Pick<
+export function useGetMyListSharedGroupOrder<TData = Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList3>>,
+          Awaited<ReturnType<typeof getMyListSharedGroupOrder>>,
           TError,
-          Awaited<ReturnType<typeof getMyList3>>
+          Awaited<ReturnType<typeof getMyListSharedGroupOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList3<TData = Awaited<ReturnType<typeof getMyList3>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList3>>, TError, TData>> & Pick<
+export function useGetMyListSharedGroupOrder<TData = Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList3>>,
+          Awaited<ReturnType<typeof getMyListSharedGroupOrder>>,
           TError,
-          Awaited<ReturnType<typeof getMyList3>>
+          Awaited<ReturnType<typeof getMyListSharedGroupOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList3<TData = Awaited<ReturnType<typeof getMyList3>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList3>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListSharedGroupOrder<TData = Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetMyList3<TData = Awaited<ReturnType<typeof getMyList3>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList3>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListSharedGroupOrder<TData = Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListSharedGroupOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetMyList3QueryOptions(options)
+  const queryOptions = getGetMyListSharedGroupOrderQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

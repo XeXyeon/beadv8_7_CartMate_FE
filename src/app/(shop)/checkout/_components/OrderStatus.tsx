@@ -9,11 +9,11 @@ import { Heading } from '@astryxdesign/core/Heading';
 import type { OrderDetailItemResponse, OrderDetailResponse } from '@/api/generated/model';
 import { getGetMyCouponsQueryKey } from '@/api/generated/coupon-controller/coupon-controller';
 import {
-    getGetDetailQueryKey,
-    getGetMyListQueryKey,
+    getGetDetailOrderQueryKey,
+    getGetMyListOrderQueryKey,
     getGetOrderCouponOptionsQueryKey,
     getPreviewQueryKey,
-    useGetDetail,
+    useGetDetailOrder,
     usePayOrder,
     usePreview,
 } from '@/api/generated/order-controller/order-controller';
@@ -37,7 +37,7 @@ import WalletPaymentSummary, { payErrorMessage } from './WalletPaymentSummary';
 // 접수된 주문(?order=주문id)을 상태별로 보여 준다. 결제 대기면 예치금 결제, 결제 완료면 결제 결과 화면이 된다.
 // 결과 화면을 따로 두지 않고 주문 상태로 나누므로 새로고침·뒤로 가기를 해도 지금 상태가 그대로 보인다.
 export default function OrderStatus({ orderId }: { orderId: number }) {
-    const query = useGetDetail(orderId);
+    const query = useGetDetailOrder(orderId);
     const order = query.data?.data;
 
     if (query.isPending) return <div className="h-64 bg-surface-container-low animate-pulse" aria-hidden />;
@@ -62,7 +62,7 @@ function OrderPayment({ orderId, order }: { orderId: number; order: OrderDetailR
 
     const refreshOrder = () =>
         Promise.all([
-            queryClient.invalidateQueries({ queryKey: getGetDetailQueryKey(orderId) }),
+            queryClient.invalidateQueries({ queryKey: getGetDetailOrderQueryKey(orderId) }),
             queryClient.invalidateQueries({ queryKey: getPreviewQueryKey(orderId) }),
             queryClient.invalidateQueries({ queryKey: getGetOrderCouponOptionsQueryKey(orderId) }),
         ]);
@@ -76,7 +76,7 @@ function OrderPayment({ orderId, order }: { orderId: number; order: OrderDetailR
                 for (const queryKey of [
                     getGetMyWalletQueryKey(),
                     getGetMyWalletTransactionsQueryKey(),
-                    getGetMyListQueryKey(),
+                    getGetMyListOrderQueryKey(),
                     getGetByOrderQueryKey(orderId),
                     getGetMyCouponsQueryKey(),
                 ]) {
@@ -84,7 +84,7 @@ function OrderPayment({ orderId, order }: { orderId: number; order: OrderDetailR
                 }
                 // 주문 상태가 PAID로 바뀌면 이 화면이 결제 결과 화면으로 바뀐다. 결제가 끝난 주문의 미리보기는 다시 받을 필요가 없어 지운다.
                 queryClient.removeQueries({ queryKey: getPreviewQueryKey(orderId) });
-                void queryClient.invalidateQueries({ queryKey: getGetDetailQueryKey(orderId) });
+                void queryClient.invalidateQueries({ queryKey: getGetDetailOrderQueryKey(orderId) });
             },
             // 잔액 부족·기한 만료 등은 화면에 보인 값이 바뀐 것이므로 주문·예치금을 다시 받아 맞춘다.
             onError: () => {
@@ -96,7 +96,7 @@ function OrderPayment({ orderId, order }: { orderId: number; order: OrderDetailR
 
     const busy = pay.isPending || pay.isSuccess;
     // 결제는 성공했는데 주문을 다시 받아도 아직 결제 완료로 보이지 않는 경우(재조회 실패 등) 버튼이 멈춰 보이지 않게 안내한다.
-    const detailFetching = useIsFetching({ queryKey: getGetDetailQueryKey(orderId) }) > 0;
+    const detailFetching = useIsFetching({ queryKey: getGetDetailOrderQueryKey(orderId) }) > 0;
     const paidButNotShown = pay.isSuccess && !detailFetching;
     // 잔액 충분 여부는 안내(WalletPaymentSummary)와 같은 기준으로 판단한다.
     // 쿠폰을 바꾸는 중(직전 미리보기를 보여 주는 중)이거나 고른 쿠폰의 미리보기가 실패했으면 결제하지 않는다.
@@ -155,7 +155,7 @@ function OrderPayment({ orderId, order }: { orderId: number; order: OrderDetailR
                         label="다시 확인"
                         size="sm"
                         variant="secondary"
-                        onClick={() => void queryClient.invalidateQueries({ queryKey: getGetDetailQueryKey(orderId) })}
+                        onClick={() => void queryClient.invalidateQueries({ queryKey: getGetDetailOrderQueryKey(orderId) })}
                     />
                 </div>
             )}

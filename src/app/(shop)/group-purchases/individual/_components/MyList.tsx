@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Card } from '@astryxdesign/core/Card';
-import { useGetMyList2 } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
+import { useGetMyListIndividualGroupPurchase } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
 import { formatDateTime } from '@/lib/format';
@@ -11,7 +11,7 @@ import { ROUTES } from '@/lib/routes';
 
 // 내가 만든 개인물품 공동구매. BE가 최신순으로 전부 돌려준다(페이지 없음).
 export default function MyList() {
-    const query = useGetMyList2();
+    const query = useGetMyListIndividualGroupPurchase();
     const items = query.data?.data ?? [];
 
     if (query.isPending) return <div className="h-48 bg-surface-container-low animate-pulse" aria-hidden />;

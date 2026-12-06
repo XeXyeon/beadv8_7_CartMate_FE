@@ -6,7 +6,7 @@ import { Badge } from '@astryxdesign/core/Badge';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
-import { useGetDashboard } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
+import { useGetDashboardIndividualGroupPurchase } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
 import type { BuyerSummary, IndividualGroupPurchaseDashboardResponse, ProductSummary } from '@/api/generated/model';
 import { ApiError, errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
@@ -39,7 +39,7 @@ export function DashboardBackLink() {
 export default function DashboardView() {
     const { purchaseId, validId } = usePurchaseId();
     // 방금 들어온 주문이 바로 보이도록 캐시된 값을 쓰지 않는다.
-    const query = useGetDashboard(purchaseId, { query: { enabled: validId, staleTime: 0 } });
+    const query = useGetDashboardIndividualGroupPurchase(purchaseId, { query: { enabled: validId, staleTime: 0 } });
     const dashboard = query.data?.data;
 
     const status = query.error instanceof ApiError ? query.error.status : undefined;

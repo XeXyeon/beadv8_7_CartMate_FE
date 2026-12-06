@@ -13,7 +13,7 @@ import { Text } from '@astryxdesign/core/Text';
 import {
     clear,
     getGetCartQueryKey,
-    removeItem,
+    removeItemCart,
     useChangeQuantity,
     useGetCart,
 } from '@/api/generated/cart-controller/cart-controller';
@@ -35,7 +35,7 @@ function lineTotal(item: CartItemResponse): number {
 // 여러 항목을 삭제한다. BE에 일괄 삭제가 없어 항목별로 보내고, 모두 끝난 뒤 실패 건수를 알려 준다.
 // 이미 지워진 항목(404)은 목적을 이룬 것이므로 실패로 세지 않는다.
 async function removeAll(ids: number[]) {
-    const results = await Promise.allSettled(ids.map((id) => removeItem(id)));
+    const results = await Promise.allSettled(ids.map((id) => removeItemCart(id)));
     const failed = results.filter((r) => r.status === 'rejected' && !(r.reason instanceof ApiError && r.reason.status === 404));
     if (failed.length > 0) throw new Error(`${failed.length}건을 삭제하지 못했습니다.`);
 }
