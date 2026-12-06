@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { Badge, Button, Card, Heading, Text } from '@astryxdesign/core';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-    getGetDashboard1QueryKey,
-    useClose2,
-    useGetDashboard1,
+    getGetDashboardAdminIndividualGroupPurchaseQueryKey,
+    useCloseAdminIndividualGroupPurchase,
+    useGetDashboardAdminIndividualGroupPurchase,
 } from '@/api/generated/admin-individual-group-purchase-controller/admin-individual-group-purchase-controller';
 import { ApiError, errorMessage } from '@/api/http';
 import { formatDateTime } from '@/lib/format';
@@ -17,12 +17,12 @@ export default function AdminPurchaseDashboard({ id }: { id: string }) {
     const validId = Number.isSafeInteger(purchaseId) && purchaseId > 0;
     const queryClient = useQueryClient();
     const [confirming, setConfirming] = useState(false);
-    const dashboard = useGetDashboard1(purchaseId, { query: { enabled: validId, staleTime: 0 } });
-    const close = useClose2({
+    const dashboard = useGetDashboardAdminIndividualGroupPurchase(purchaseId, { query: { enabled: validId, staleTime: 0 } });
+    const close = useCloseAdminIndividualGroupPurchase({
         mutation: {
             onSuccess: async () => {
                 setConfirming(false);
-                await queryClient.invalidateQueries({ queryKey: getGetDashboard1QueryKey(purchaseId) });
+                await queryClient.invalidateQueries({ queryKey: getGetDashboardAdminIndividualGroupPurchaseQueryKey(purchaseId) });
             },
         },
     });

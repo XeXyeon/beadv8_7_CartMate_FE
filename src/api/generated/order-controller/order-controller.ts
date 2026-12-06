@@ -315,7 +315,7 @@ export const usePayOrder = <TError = unknown,
       > => {
       return useMutation(getPayOrderMutationOptions(options), queryClient);
     }
-    export const getCancelUrl = (id: number,) => {
+    export const getCancelOrderUrl = (id: number,) => {
 
 
 
@@ -323,7 +323,7 @@ export const usePayOrder = <TError = unknown,
   return `/api/orders/${id}/cancel`
 }
 
-export const cancel = async (id: number,
+export const cancelOrder = async (id: number,
     orderCancelRequest?: OrderCancelRequest, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
@@ -340,7 +340,7 @@ export const cancel = async (id: number,
     }
     return headers;
   };
-return http<RsDataVoid>(getCancelUrl(id),
+return http<RsDataVoid>(getCancelOrderUrl(id),
   {
     ...options,
     method: 'POST',
@@ -353,13 +353,13 @@ return http<RsDataVoid>(getCancelUrl(id),
 
 
 
-export const getCancelMutationKey = () => ['cancel'] as const;
+export const getCancelOrderMutationKey = () => ['cancelOrder'] as const;
 
-export const getCancelMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel>>, TError,CancelMutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof cancel>>, TError,CancelMutationVariables, TContext> => {
+export const getCancelOrderMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelOrder>>, TError,CancelOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof cancelOrder>>, TError,CancelOrderMutationVariables, TContext> => {
 
-const mutationKey = getCancelMutationKey();
+const mutationKey = getCancelOrderMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -369,10 +369,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancel>>, CancelMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelOrder>>, CancelOrderMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  cancel(id,data,requestOptions)
+          return  cancelOrder(id,data,requestOptions)
         }
 
 
@@ -382,20 +382,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type CancelMutationResult = NonNullable<Awaited<ReturnType<typeof cancel>>>
-    export type CancelMutationBody = OrderCancelRequest | undefined
-    export type CancelMutationError = unknown
-    export type CancelMutationVariables = {id: number;data?: OrderCancelRequest}
+    export type CancelOrderMutationResult = NonNullable<Awaited<ReturnType<typeof cancelOrder>>>
+    export type CancelOrderMutationBody = OrderCancelRequest | undefined
+    export type CancelOrderMutationError = unknown
+    export type CancelOrderMutationVariables = {id: number;data?: OrderCancelRequest}
 
-    export const useCancel = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel>>, TError,CancelMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useCancelOrder = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelOrder>>, TError,CancelOrderMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof cancel>>,
+        Awaited<ReturnType<typeof cancelOrder>>,
         TError,
-        CancelMutationVariables,
+        CancelOrderMutationVariables,
         TContext
       > => {
-      return useMutation(getCancelMutationOptions(options), queryClient);
+      return useMutation(getCancelOrderMutationOptions(options), queryClient);
     }
     export const getCreateIndividualGroupUrl = () => {
 
@@ -693,7 +693,7 @@ export function useGetOrderCouponOptions<TData = Awaited<ReturnType<typeof getOr
 
 
 
-export const getGetDetailUrl = (id: number,) => {
+export const getGetDetailOrderUrl = (id: number,) => {
 
 
 
@@ -701,9 +701,9 @@ export const getGetDetailUrl = (id: number,) => {
   return `/api/orders/${id}`
 }
 
-export const getDetail = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataOrderDetailResponse> => {
+export const getDetailOrder = async (id: number, options?: Parameters<typeof http>[1]): Promise<RsDataOrderDetailResponse> => {
 
-  return http<RsDataOrderDetailResponse>(getGetDetailUrl(id),
+  return http<RsDataOrderDetailResponse>(getGetDetailOrderUrl(id),
   {
     ...options,
     method: 'GET'
@@ -716,66 +716,66 @@ export const getDetail = async (id: number, options?: Parameters<typeof http>[1]
 
 
 
-export const getGetDetailQueryKey = (id: number,) => {
+export const getGetDetailOrderQueryKey = (id: number,) => {
     return [
     `/api/orders/${id}`
     ] as const;
     }
 
 
-export const getGetDetailQueryOptions = <TData = Awaited<ReturnType<typeof getDetail>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetDetailOrderQueryOptions = <TData = Awaited<ReturnType<typeof getDetailOrder>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDetailQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getGetDetailOrderQueryKey(id);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetail>>> = ({ signal }) => getDetail(id, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetailOrder>>> = ({ signal }) => getDetailOrder(id, { signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetail>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetailOrder>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDetailQueryResult = NonNullable<Awaited<ReturnType<typeof getDetail>>>
-export type GetDetailQueryError = unknown
+export type GetDetailOrderQueryResult = NonNullable<Awaited<ReturnType<typeof getDetailOrder>>>
+export type GetDetailOrderQueryError = unknown
 
 
-export function useGetDetail<TData = Awaited<ReturnType<typeof getDetail>>, TError = unknown>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail>>, TError, TData>> & Pick<
+export function useGetDetailOrder<TData = Awaited<ReturnType<typeof getDetailOrder>>, TError = unknown>(
+ id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailOrder>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail>>,
+          Awaited<ReturnType<typeof getDetailOrder>>,
           TError,
-          Awaited<ReturnType<typeof getDetail>>
+          Awaited<ReturnType<typeof getDetailOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail<TData = Awaited<ReturnType<typeof getDetail>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail>>, TError, TData>> & Pick<
+export function useGetDetailOrder<TData = Awaited<ReturnType<typeof getDetailOrder>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailOrder>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetail>>,
+          Awaited<ReturnType<typeof getDetailOrder>>,
           TError,
-          Awaited<ReturnType<typeof getDetail>>
+          Awaited<ReturnType<typeof getDetailOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetail<TData = Awaited<ReturnType<typeof getDetail>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailOrder<TData = Awaited<ReturnType<typeof getDetailOrder>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetDetail<TData = Awaited<ReturnType<typeof getDetail>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetail>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetDetailOrder<TData = Awaited<ReturnType<typeof getDetailOrder>>, TError = unknown>(
+ id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetailOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDetailQueryOptions(id,options)
+  const queryOptions = getGetDetailOrderQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -787,7 +787,7 @@ export function useGetDetail<TData = Awaited<ReturnType<typeof getDetail>>, TErr
 
 
 
-export const getGetMyListUrl = () => {
+export const getGetMyListOrderUrl = () => {
 
 
 
@@ -795,9 +795,9 @@ export const getGetMyListUrl = () => {
   return `/api/orders/me`
 }
 
-export const getMyList = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListOrderSummaryResponse> => {
+export const getMyListOrder = async ( options?: Parameters<typeof http>[1]): Promise<RsDataListOrderSummaryResponse> => {
 
-  return http<RsDataListOrderSummaryResponse>(getGetMyListUrl(),
+  return http<RsDataListOrderSummaryResponse>(getGetMyListOrderUrl(),
   {
     ...options,
     method: 'GET'
@@ -810,66 +810,66 @@ export const getMyList = async ( options?: Parameters<typeof http>[1]): Promise<
 
 
 
-export const getGetMyListQueryKey = () => {
+export const getGetMyListOrderQueryKey = () => {
     return [
     `/api/orders/me`
     ] as const;
     }
 
 
-export const getGetMyListQueryOptions = <TData = Awaited<ReturnType<typeof getMyList>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export const getGetMyListOrderQueryOptions = <TData = Awaited<ReturnType<typeof getMyListOrder>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetMyListQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetMyListOrderQueryKey();
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyList>>> = ({ signal }) => getMyList({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyListOrder>>> = ({ signal }) => getMyListOrder({ signal, ...requestOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyListOrder>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetMyListQueryResult = NonNullable<Awaited<ReturnType<typeof getMyList>>>
-export type GetMyListQueryError = unknown
+export type GetMyListOrderQueryResult = NonNullable<Awaited<ReturnType<typeof getMyListOrder>>>
+export type GetMyListOrderQueryError = unknown
 
 
-export function useGetMyList<TData = Awaited<ReturnType<typeof getMyList>>, TError = unknown>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList>>, TError, TData>> & Pick<
+export function useGetMyListOrder<TData = Awaited<ReturnType<typeof getMyListOrder>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListOrder>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList>>,
+          Awaited<ReturnType<typeof getMyListOrder>>,
           TError,
-          Awaited<ReturnType<typeof getMyList>>
+          Awaited<ReturnType<typeof getMyListOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList<TData = Awaited<ReturnType<typeof getMyList>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList>>, TError, TData>> & Pick<
+export function useGetMyListOrder<TData = Awaited<ReturnType<typeof getMyListOrder>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListOrder>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getMyList>>,
+          Awaited<ReturnType<typeof getMyListOrder>>,
           TError,
-          Awaited<ReturnType<typeof getMyList>>
+          Awaited<ReturnType<typeof getMyListOrder>>
         > , 'initialData'
       >, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMyList<TData = Awaited<ReturnType<typeof getMyList>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListOrder<TData = Awaited<ReturnType<typeof getMyListOrder>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
-export function useGetMyList<TData = Awaited<ReturnType<typeof getMyList>>, TError = unknown>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyList>>, TError, TData>>, request?: SecondParameter<typeof http>}
+export function useGetMyListOrder<TData = Awaited<ReturnType<typeof getMyListOrder>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyListOrder>>, TError, TData>>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetMyListQueryOptions(options)
+  const queryOptions = getGetMyListOrderQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

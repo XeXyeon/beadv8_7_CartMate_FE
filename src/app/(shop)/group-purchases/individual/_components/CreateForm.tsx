@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
-import { getGetMyList2QueryKey, useCreate1 } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
+import { getGetMyListIndividualGroupPurchaseQueryKey, useCreateIndividualGroupPurchase } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
 import { formatPrice } from '@/lib/salesPost';
@@ -37,10 +37,10 @@ const INPUT_CLASS =
 export default function CreateForm() {
     const router = useRouter();
     const queryClient = useQueryClient();
-    const create = useCreate1({
+    const create = useCreateIndividualGroupPurchase({
         mutation: {
             onSuccess: (res) => {
-                void queryClient.invalidateQueries({ queryKey: getGetMyList2QueryKey() });
+                void queryClient.invalidateQueries({ queryKey: getGetMyListIndividualGroupPurchaseQueryKey() });
                 const id = res.data?.id;
                 // 응답에 id 가 없으면 관리 화면을 열 수 없으니 목록으로 보낸다. (만들어진 공구는 목록에 보인다)
                 router.replace(id !== undefined ? ROUTES.groupPurchaseIndividual(id) : ROUTES.groupPurchasesIndividual);

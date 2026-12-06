@@ -12,10 +12,10 @@ import { useProfile } from '@/api/generated/member-controller/member-controller'
 import type { MemberProfileResponse, ParticipantResponse, SharedGroupOrderDetailResponse, TeamDeliveryAddress } from '@/api/generated/model';
 import { getGetBySharedGroupOrderQueryKey, useGetBySharedGroupOrder } from '@/api/generated/payment-controller/payment-controller';
 import {
-    getGetDetail3QueryKey,
-    getGetMyList3QueryKey,
-    useCancel2,
-    useGetDetail3,
+    getGetDetailSharedGroupOrderQueryKey,
+    getGetMyListSharedGroupOrderQueryKey,
+    useCancelSharedGroupOrder,
+    useGetDetailSharedGroupOrder,
     getSharedGroupOrderCouponOptionsQueryKey,
     usePaySharedGroupOrder,
     useSharedGroupOrderCouponOptions,
@@ -39,7 +39,7 @@ import Notice from '../../_components/Notice';
 export default function SharedOrderPayment() {
     const orderId = Number(useSearchParams().get('order'));
     const valid = Number.isInteger(orderId) && orderId > 0;
-    const query = useGetDetail3(orderId, { query: { enabled: valid } });
+    const query = useGetDetailSharedGroupOrder(orderId, { query: { enabled: valid } });
     const order = query.data?.data;
 
     if (!valid) return <Notice message="결제할 공동 주문을 찾을 수 없습니다." />;
@@ -85,18 +85,18 @@ function SharedPayment({ orderId, order }: { orderId: number; order: SharedGroup
                 for (const queryKey of [
                     getGetMyWalletQueryKey(),
                     getGetMyWalletTransactionsQueryKey(),
-                    getGetMyList3QueryKey(),
+                    getGetMyListSharedGroupOrderQueryKey(),
                     getGetBySharedGroupOrderQueryKey(orderId),
                 ]) {
                     void queryClient.invalidateQueries({ queryKey });
                 }
                 // 내 결제 상태가 PAID로 바뀌면 이 화면이 대기(또는 확정) 화면으로 바뀐다.
-                void queryClient.invalidateQueries({ queryKey: getGetDetail3QueryKey(orderId) });
+                void queryClient.invalidateQueries({ queryKey: getGetDetailSharedGroupOrderQueryKey(orderId) });
             },
             // 잔액 부족·기한 만료 등은 화면에 보인 값이 바뀐 것이므로 다시 받아 맞춘다.
             onError: () => {
                 void queryClient.invalidateQueries({ queryKey: getGetMyWalletQueryKey() });
-                void queryClient.invalidateQueries({ queryKey: getGetDetail3QueryKey(orderId) });
+                void queryClient.invalidateQueries({ queryKey: getGetDetailSharedGroupOrderQueryKey(orderId) });
                 // 쿠폰이 만료·사용됨 등으로 거절됐을 수 있어 목록도 다시 받는다.
                 void queryClient.invalidateQueries({ queryKey: getSharedGroupOrderCouponOptionsQueryKey(orderId) });
             },
@@ -268,7 +268,7 @@ function CreatorCancel({
     const queryClient = useQueryClient();
     // isPending은 다음 렌더에야 바뀌어 같은 렌더 안의 연속 클릭을 못 막으므로 ref로도 막는다
     const inFlightRef = useRef(false);
-    const cancel = useCancel2({
+    const cancel = useCancelSharedGroupOrder({
         mutation: {
             onError: () => {
                 onBusyChange?.(false);
@@ -277,8 +277,8 @@ function CreatorCancel({
                 inFlightRef.current = false;
                 // 성공이면 취소 화면으로, 실패(이미 확정·취소됨 등)면 지금 상태로 화면을 맞춘다.
                 for (const queryKey of [
-                    getGetDetail3QueryKey(orderId),
-                    getGetMyList3QueryKey(),
+                    getGetDetailSharedGroupOrderQueryKey(orderId),
+                    getGetMyListSharedGroupOrderQueryKey(),
                     getGetMyWalletQueryKey(),
                     getGetMyWalletTransactionsQueryKey(),
                     getGetBySharedGroupOrderQueryKey(orderId),

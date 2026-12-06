@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Badge, Button, Card, EmptyState, Heading, type BadgeVariant } from '@astryxdesign/core';
 import { useQueryClient } from '@tanstack/react-query';
-import { getGetDashboardQueryKey } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
+import { getGetDashboardIndividualGroupPurchaseQueryKey } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
 import type { OrderDetailResponse, RsDataOrderDetailResponse } from '@/api/generated/model';
-import { getGetDetailQueryKey, getGetMyListQueryKey, useCancel, useGetDetail } from '@/api/generated/order-controller/order-controller';
+import { getGetDetailOrderQueryKey, getGetMyListOrderQueryKey, useCancelOrder, useGetDetailOrder } from '@/api/generated/order-controller/order-controller';
 import { getPreviewQueryKey } from '@/api/generated/order-controller/order-controller';
 import { getGetDeliveriesByOrderQueryKey } from '@/api/generated/delivery-controller/delivery-controller';
 import { getGetByOrderQueryKey, useGetByOrder } from '@/api/generated/payment-controller/payment-controller';
@@ -32,7 +32,7 @@ export default function OrderDetailView() {
     const params = useParams<{ id: string }>();
     const orderId = Number(params.id);
     const validId = Number.isInteger(orderId) && orderId > 0;
-    const query = useGetDetail(orderId, {
+    const query = useGetDetailOrder(orderId, {
         query: {
             enabled: validId,
             retry: (count, error) => errorStatus(error) === undefined && count < 2,
@@ -206,7 +206,7 @@ function useRefreshOnCancelChange(order: OrderDetailResponse, orderId: number) {
         // 배송 카드마다 배송 상세(/api/deliveries/{id})를 따로 받는다.
         void queryClient.invalidateQueries({ predicate: (query) => String(query.queryKey[0]).startsWith('/api/deliveries/') });
         void queryClient.invalidateQueries({ queryKey: getGetByOrderQueryKey(orderId) });
-        void queryClient.invalidateQueries({ queryKey: getGetMyListQueryKey() });
+        void queryClient.invalidateQueries({ queryKey: getGetMyListOrderQueryKey() });
     }, [signature, orderId, queryClient]);
 }
 
@@ -259,22 +259,22 @@ function OrderStatusPanel({ order, orderId, canceledReasons }: { order: OrderDet
     const queryClient = useQueryClient();
     // 결제 기한 지남 판단 기준 시각. 화면에 들어온 시점으로 고정한다(지나면 BE 스케줄러가 곧 자동 취소).
     const [now] = useState(Date.now);
-    const cancel = useCancel({
+    const cancel = useCancelOrder({
         mutation: {
             // 재조회가 실패해도 "취소하는 중"에 멈추지 않도록 응답을 받자마자 화면의 상태를 취소로 바꿔 둔다.
             onSuccess: () => {
-                queryClient.setQueryData<RsDataOrderDetailResponse>(getGetDetailQueryKey(orderId), (prev) =>
+                queryClient.setQueryData<RsDataOrderDetailResponse>(getGetDetailOrderQueryKey(orderId), (prev) =>
                     prev?.data ? { ...prev, data: { ...prev.data, status: 'CANCELED', cancelReason: 'BUYER_CANCELED' } } : prev,
                 );
             },
             onSettled: () => {
                 // 성공이든 409(이미 취소 · 상태 변경)든 지금 상태를 다시 받아 맞춘다.
-                void queryClient.invalidateQueries({ queryKey: getGetDetailQueryKey(orderId) });
-                void queryClient.invalidateQueries({ queryKey: getGetMyListQueryKey() });
+                void queryClient.invalidateQueries({ queryKey: getGetDetailOrderQueryKey(orderId) });
+                void queryClient.invalidateQueries({ queryKey: getGetMyListOrderQueryKey() });
                 queryClient.removeQueries({ queryKey: getPreviewQueryKey(orderId) });
                 // 개인물품 공구 주문이면 공구 현황판의 주문 목록도 바뀐다.
                 if (order.individualGroupPurchaseId !== undefined) {
-                    void queryClient.invalidateQueries({ queryKey: getGetDashboardQueryKey(order.individualGroupPurchaseId) });
+                    void queryClient.invalidateQueries({ queryKey: getGetDashboardIndividualGroupPurchaseQueryKey(order.individualGroupPurchaseId) });
                 }
             },
         },

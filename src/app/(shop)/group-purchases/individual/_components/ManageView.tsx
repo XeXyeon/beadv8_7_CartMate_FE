@@ -11,12 +11,12 @@ import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import {
-    getGetDetail2QueryKey,
-    getGetMyList2QueryKey,
+    getGetDetailIndividualGroupPurchaseQueryKey,
+    getGetMyListIndividualGroupPurchaseQueryKey,
     useAddProduct,
     useChangeDeadline,
-    useClose1,
-    useGetDetail2,
+    useCloseIndividualGroupPurchase,
+    useGetDetailIndividualGroupPurchase,
     useRemoveProduct,
 } from '@/api/generated/individual-group-purchase-controller/individual-group-purchase-controller';
 import type { IndividualGroupPurchaseDetailResponse, ProductResponse } from '@/api/generated/model';
@@ -38,7 +38,7 @@ export default function ManageView() {
     const { id } = useParams<{ id: string }>();
     const purchaseId = Number(id);
     const validId = Number.isInteger(purchaseId) && purchaseId > 0;
-    const query = useGetDetail2(purchaseId, { query: { enabled: validId } });
+    const query = useGetDetailIndividualGroupPurchase(purchaseId, { query: { enabled: validId } });
     const detail = query.data?.data;
 
     const status = query.error instanceof ApiError ? query.error.status : undefined;
@@ -62,8 +62,8 @@ function useRefreshDetail(purchaseId: number) {
     const queryClient = useQueryClient();
     return () =>
         Promise.all([
-            queryClient.invalidateQueries({ queryKey: getGetDetail2QueryKey(purchaseId) }),
-            queryClient.invalidateQueries({ queryKey: getGetMyList2QueryKey() }),
+            queryClient.invalidateQueries({ queryKey: getGetDetailIndividualGroupPurchaseQueryKey(purchaseId) }),
+            queryClient.invalidateQueries({ queryKey: getGetMyListIndividualGroupPurchaseQueryKey() }),
         ]);
 }
 
@@ -76,7 +76,7 @@ function ManageContent({ purchaseId, detail }: { purchaseId: number; detail: Det
     const deadlinePassed = deadline !== null && deadline.getTime() <= now.getTime();
     const editable = state === 'selling' && !deadlinePassed;
 
-    const close = useClose1({ mutation: { onSettled: () => void refresh() } });
+    const close = useCloseIndividualGroupPurchase({ mutation: { onSettled: () => void refresh() } });
     const onClose = () => {
         if (close.isPending) return;
         if (window.confirm('공동구매를 마감할까요? 마감하면 다시 열 수 없고 더 이상 주문을 받지 않습니다.')) close.mutate({ id: purchaseId });

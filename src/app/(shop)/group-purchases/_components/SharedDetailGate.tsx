@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useParams } from 'next/navigation';
-import { useGetDetail1 } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
+import { useGetDetailSharedGroupPurchase } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
 import type { SharedGroupPurchaseDetailResponse } from '@/api/generated/model';
 import { ApiError, errorMessage } from '@/api/http';
 import { parseKst } from '@/lib/format';
@@ -28,7 +28,7 @@ export default function SharedDetailGate({ children, skeleton }: { children: (ct
     const { id } = useParams<{ id: string }>();
     const purchaseId = Number(id);
     const validId = Number.isInteger(purchaseId) && purchaseId > 0;
-    const query = useGetDetail1(purchaseId, { query: { enabled: validId, refetchInterval: REFRESH_MS } });
+    const query = useGetDetailSharedGroupPurchase(purchaseId, { query: { enabled: validId, refetchInterval: REFRESH_MS } });
     const purchase = query.data?.data;
 
     // 브라우저 시계가 틀려도 마감이 맞도록, 응답을 받은 순간(dataUpdatedAt = 수신 시점의 Date.now())의

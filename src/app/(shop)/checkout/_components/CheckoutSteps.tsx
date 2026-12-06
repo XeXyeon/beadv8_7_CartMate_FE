@@ -3,7 +3,7 @@
 import { Fragment } from 'react';
 import { Badge } from '@astryxdesign/core/Badge';
 import { useSearchParams } from 'next/navigation';
-import { useGetDetail } from '@/api/generated/order-controller/order-controller';
+import { useGetDetailOrder } from '@/api/generated/order-controller/order-controller';
 
 const STEPS = ['01 장바구니', '02 주문/결제', '03 주문완료'];
 
@@ -11,7 +11,7 @@ const STEPS = ['01 장바구니', '02 주문/결제', '03 주문완료'];
 export default function CheckoutSteps() {
     const orderId = Number(useSearchParams().get('order'));
     const valid = Number.isInteger(orderId) && orderId > 0;
-    const order = useGetDetail(orderId, { query: { enabled: valid } });
+    const order = useGetDetailOrder(orderId, { query: { enabled: valid } });
     return <StepList current={valid && order.data?.data?.status === 'PAID' ? 2 : 1} />;
 }
 

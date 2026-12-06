@@ -6,7 +6,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
-import { useGetDetail1 } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
+import { useGetDetailSharedGroupPurchase } from '@/api/generated/shared-group-purchase-controller/shared-group-purchase-controller';
 import type { SharedGroupPurchaseDetailResponse } from '@/api/generated/model';
 import { errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
@@ -25,7 +25,7 @@ export default function CreatedGroupPurchase() {
 }
 
 function CreatedDetail({ id }: { id: number }) {
-    const detail = useGetDetail1(id);
+    const detail = useGetDetailSharedGroupPurchase(id);
 
     if (detail.isPending) return <div className="w-full h-64 bg-surface-container-low animate-pulse" aria-hidden />;
     const purchase = detail.data?.data;

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useGetMyList3 } from '@/api/generated/shared-group-order-controller/shared-group-order-controller';
+import { useGetMyListSharedGroupOrder } from '@/api/generated/shared-group-order-controller/shared-group-order-controller';
 import Icon from '@/components/ui/Icon';
 import { ROUTES } from '@/lib/routes';
 
@@ -9,7 +9,7 @@ import { ROUTES } from '@/lib/routes';
 // 공동구매 ID만 알고 있으므로 내 공동 주문 목록에서 해당 공동구매의 주문을 찾아 결제 화면으로 보낸다.
 export default function SharedPayLink({ sharedGroupPurchaseId, className = '' }: { sharedGroupPurchaseId: number; className?: string }) {
     // 마감 직후에는 공동 주문이 목록에 아직 없을 수 있어(BE가 이어서 만든다) 찾을 때까지 2초마다 다시 받는다. 1분이 지나면 멈춘다
-    const query = useGetMyList3({
+    const query = useGetMyListSharedGroupOrder({
         query: {
             refetchInterval: (q) =>
                 q.state.data?.data?.some((o) => o.sharedGroupPurchaseId === sharedGroupPurchaseId) || q.state.dataUpdateCount >= 30

@@ -52,7 +52,7 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const getAddItem1Url = () => {
+export const getAddItemCartUrl = () => {
 
 
 
@@ -60,7 +60,7 @@ export const getAddItem1Url = () => {
   return `/api/carts/items`
 }
 
-export const addItem1 = async (cartItemAddRequest: CartItemAddRequest, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
+export const addItemCart = async (cartItemAddRequest: CartItemAddRequest, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -76,7 +76,7 @@ export const addItem1 = async (cartItemAddRequest: CartItemAddRequest, options?:
     }
     return headers;
   };
-return http<RsDataVoid>(getAddItem1Url(),
+return http<RsDataVoid>(getAddItemCartUrl(),
   {
     ...options,
     method: 'POST',
@@ -89,13 +89,13 @@ return http<RsDataVoid>(getAddItem1Url(),
 
 
 
-export const getAddItem1MutationKey = () => ['addItem1'] as const;
+export const getAddItemCartMutationKey = () => ['addItemCart'] as const;
 
-export const getAddItem1MutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItem1>>, TError,AddItem1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof addItem1>>, TError,AddItem1MutationVariables, TContext> => {
+export const getAddItemCartMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItemCart>>, TError,AddItemCartMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof addItemCart>>, TError,AddItemCartMutationVariables, TContext> => {
 
-const mutationKey = getAddItem1MutationKey();
+const mutationKey = getAddItemCartMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -105,10 +105,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addItem1>>, AddItem1MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addItemCart>>, AddItemCartMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  addItem1(data,requestOptions)
+          return  addItemCart(data,requestOptions)
         }
 
 
@@ -118,20 +118,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type AddItem1MutationResult = NonNullable<Awaited<ReturnType<typeof addItem1>>>
-    export type AddItem1MutationBody = CartItemAddRequest
-    export type AddItem1MutationError = unknown
-    export type AddItem1MutationVariables = {data: CartItemAddRequest}
+    export type AddItemCartMutationResult = NonNullable<Awaited<ReturnType<typeof addItemCart>>>
+    export type AddItemCartMutationBody = CartItemAddRequest
+    export type AddItemCartMutationError = unknown
+    export type AddItemCartMutationVariables = {data: CartItemAddRequest}
 
-    export const useAddItem1 = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItem1>>, TError,AddItem1MutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useAddItemCart = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addItemCart>>, TError,AddItemCartMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof addItem1>>,
+        Awaited<ReturnType<typeof addItemCart>>,
         TError,
-        AddItem1MutationVariables,
+        AddItemCartMutationVariables,
         TContext
       > => {
-      return useMutation(getAddItem1MutationOptions(options), queryClient);
+      return useMutation(getAddItemCartMutationOptions(options), queryClient);
     }
     export const getClearUrl = () => {
 
@@ -200,7 +200,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getClearMutationOptions(options), queryClient);
     }
-    export const getRemoveItemUrl = (cartItemId: number,) => {
+    export const getRemoveItemCartUrl = (cartItemId: number,) => {
 
 
 
@@ -208,9 +208,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/carts/items/${cartItemId}`
 }
 
-export const removeItem = async (cartItemId: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
+export const removeItemCart = async (cartItemId: number, options?: Parameters<typeof http>[1]): Promise<RsDataVoid> => {
 
-  return http<RsDataVoid>(getRemoveItemUrl(cartItemId),
+  return http<RsDataVoid>(getRemoveItemCartUrl(cartItemId),
   {
     ...options,
     method: 'DELETE'
@@ -223,13 +223,13 @@ export const removeItem = async (cartItemId: number, options?: Parameters<typeof
 
 
 
-export const getRemoveItemMutationKey = () => ['removeItem'] as const;
+export const getRemoveItemCartMutationKey = () => ['removeItemCart'] as const;
 
-export const getRemoveItemMutationOptions = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItem>>, TError,RemoveItemMutationVariables, TContext>, request?: SecondParameter<typeof http>}
-): UseMutationOptions<Awaited<ReturnType<typeof removeItem>>, TError,RemoveItemMutationVariables, TContext> => {
+export const getRemoveItemCartMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItemCart>>, TError,RemoveItemCartMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeItemCart>>, TError,RemoveItemCartMutationVariables, TContext> => {
 
-const mutationKey = getRemoveItemMutationKey();
+const mutationKey = getRemoveItemCartMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -239,10 +239,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeItem>>, RemoveItemMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeItemCart>>, RemoveItemCartMutationVariables> = (props) => {
           const {cartItemId} = props ?? {};
 
-          return  removeItem(cartItemId,requestOptions)
+          return  removeItemCart(cartItemId,requestOptions)
         }
 
 
@@ -252,20 +252,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type RemoveItemMutationResult = NonNullable<Awaited<ReturnType<typeof removeItem>>>
+    export type RemoveItemCartMutationResult = NonNullable<Awaited<ReturnType<typeof removeItemCart>>>
 
-    export type RemoveItemMutationError = unknown
-    export type RemoveItemMutationVariables = {cartItemId: number}
+    export type RemoveItemCartMutationError = unknown
+    export type RemoveItemCartMutationVariables = {cartItemId: number}
 
-    export const useRemoveItem = <TError = unknown,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItem>>, TError,RemoveItemMutationVariables, TContext>, request?: SecondParameter<typeof http>}
+    export const useRemoveItemCart = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeItemCart>>, TError,RemoveItemCartMutationVariables, TContext>, request?: SecondParameter<typeof http>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof removeItem>>,
+        Awaited<ReturnType<typeof removeItemCart>>,
         TError,
-        RemoveItemMutationVariables,
+        RemoveItemCartMutationVariables,
         TContext
       > => {
-      return useMutation(getRemoveItemMutationOptions(options), queryClient);
+      return useMutation(getRemoveItemCartMutationOptions(options), queryClient);
     }
     export const getChangeQuantityUrl = (cartItemId: number,) => {
 

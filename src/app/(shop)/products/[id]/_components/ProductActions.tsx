@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '@astryxdesign/core/Button';
 import { Text } from '@astryxdesign/core/Text';
-import { getGetCartQueryKey, useAddItem1 } from '@/api/generated/cart-controller/cart-controller';
+import { getGetCartQueryKey, useAddItemCart } from '@/api/generated/cart-controller/cart-controller';
 import { ApiError, errorMessage } from '@/api/http';
 import Icon from '@/components/ui/Icon';
 import { useCurrentUser, useMySellerId } from '@/lib/auth';
@@ -32,7 +32,7 @@ export default function ProductActions({ postId, sellerId, inventoryId, availabl
     const queryClient = useQueryClient();
     const { isLoggedIn, isLoading: userLoading } = useCurrentUser();
     const { sellerId: mySellerId } = useMySellerId();
-    const addToCart = useAddItem1({
+    const addToCart = useAddItemCart({
         mutation: {
             // 헤더의 장바구니 개수 등이 바로 갱신되도록 장바구니 조회를 다시 불러온다.
             onSuccess: () => queryClient.invalidateQueries({ queryKey: getGetCartQueryKey() }),
